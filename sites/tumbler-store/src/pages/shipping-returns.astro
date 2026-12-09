@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { DELIVERY } from '../lib/delivery';
+const p = DELIVERY.productionBusinessDays;
+const us = DELIVERY.usTransitBusinessDays;
+const apo = DELIVERY.apoTransitBusinessDays;
+---
+<Base title="Shipping & Returns">
+  <article class="mx-auto max-w-3xl px-4 py-10 prose-store">
+    <h1 class="text-2xl font-bold text-steel-bright">Shipping &amp; Returns</h1>
+    {!DELIVERY.verified && (
+      <p><span class="badge-unverified">UNVERIFIED</span> The times below are placeholders until confirmed with our print partner.</p>
+    )}
+    <h2>Shipping</h2>
+    <ul>
+      <li>Free shipping to US addresses, including APO/FPO/DPO.</li>
+      <li>Proof check: 1 business day after your {SITE.changeWindowHours}-hour change window.</li>
+      <li>Production: {p[0]}–{p[1]} business days.</li>
+      <li>USPS delivery (US): {us[0]}–{us[1]} business days after it ships.</li>
+      <li>APO/FPO/DPO: {apo[0]}–{apo[1]} business days. Tracking often stops at the military hub.</li>
+      <li>Business days exclude weekends and US federal holidays.</li>
+    </ul>
+    <p>We don't promise delivery by a specific date. The "arrives by" range on the product page is an estimate.</p>
+    <h2>Holiday cut-offs</h2>
+    <p>We'll post cut-off dates here before major holidays (Valentine's Day, Father's Day, Veterans Day) once production times are confirmed.</p>
+    <h2>Returns</h2>
+    <p>Personalized items are made just for you and can't be returned or exchanged unless there's an error on our side or our print partner's — for example, the engraving doesn't match your confirmed proof, or it arrived damaged.</p>
+    <p><strong>{SITE.remakePromise}</strong> Email us within 30 days of delivery with your order number and a photo.</p>
+    <h2>Questions</h2>
+    <p><a class="underline" href="/contact">Contact us</a> — we reply personally.</p>
+  </article>
+</Base>

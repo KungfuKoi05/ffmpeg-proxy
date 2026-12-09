@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+// Netlify Forms: Netlify finds this form at deploy time and emails submissions to the
+// address set in Netlify > Forms > Notifications (set it to SITE.contactEmail).
+---
+<Base title="Contact">
+  <div class="mx-auto max-w-xl px-4 py-10">
+    <h1 class="text-2xl font-bold text-steel-bright">Contact</h1>
+    <p class="text-steel mt-2">Questions about an order or an engraving? We reply personally, usually within one business day.</p>
+    <form name="contact" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" class="card p-5 mt-6 space-y-4">
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+      <div><label class="field-label" for="c-name">Name</label><input id="c-name" name="name" class="input" required maxlength="100" autocomplete="name" /></div>
+      <div><label class="field-label" for="c-email">Email</label><input id="c-email" name="email" type="email" class="input" required maxlength="200" autocomplete="email" /></div>
+      <div><label class="field-label" for="c-order">Order number (if you have one)</label><input id="c-order" name="order" class="input" maxlength="24" /></div>
+      <div><label class="field-label" for="c-message">Message</label><textarea id="c-message" name="message" class="input" rows="5" required maxlength="2000"></textarea></div>
+      <button class="btn btn-primary w-full" type="submit">Send message</button>
+    </form>
+    <p class="text-sm text-[#9aa0a6] mt-4">Or email <a class="underline" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  </div>
+</Base>

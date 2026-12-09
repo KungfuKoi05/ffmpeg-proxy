@@ -1,0 +1,19 @@
+---
+import TumblerPreview from './TumblerPreview.astro';
+import { PRODUCT, VARIANTS } from '../config/catalog';
+import { RETAIL_CENTS, formatUsd } from '../lib/pricing';
+const options = VARIANTS.map((v) => ({ ...v, price: formatUsd(RETAIL_CENTS[v.id]) }));
+---
+<a href={`/products/${PRODUCT.slug}`} class="card block p-4 hover:border-steel transition-colors" data-testid="product-card">
+  <TumblerPreview id="card-preview" static={{ line1: 'Miller', line2: '12 DEC 2026' }} />
+  <h3 class="mt-4 font-semibold text-steel-bright">{PRODUCT.name}</h3>
+  <p class="text-sm text-steel mt-1">{PRODUCT.summary}</p>
+  <ul class="mt-3 flex flex-wrap gap-2 text-xs">
+    {options.map((o) => (
+      <li class={`rounded-full border border-line px-2 py-1 ${o.available ? 'text-steel-bright' : 'text-[#6f757c]'}`}>
+        {o.size} · {o.colour} · {o.available ? o.price : 'coming soon'}
+      </li>
+    ))}
+  </ul>
+  <p class="mt-4 text-sm font-semibold text-white">Personalize →</p>
+</a>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import TumblerPreview from '../components/TumblerPreview.astro';
+import { SITE } from '../config/site';
+import { RETAIL_CENTS, formatUsd } from '../lib/pricing';
+const price = formatUsd(RETAIL_CENTS['20oz-matte-black']);
+// Reviews: none shown until real ones exist. Never invent reviews (plan §4).
+---
+<Base>
+  <section class="mx-auto max-w-6xl px-4 pt-10 pb-12 grid gap-10 lg:grid-cols-2 items-center">
+    <div>
+      <p class="text-xs tracking-[0.25em] uppercase text-steel">Laser-engraved · Made to order</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl font-bold leading-tight text-white">Engraved with your name, date or coordinates.</h1>
+      <p class="mt-4 text-lg text-steel max-w-prose">A 20 oz insulated tumbler in matte black. The laser cuts through the coating, so your text shows as bright steel — and a person checks every engraving before it's made.</p>
+      <div class="mt-6 flex flex-wrap gap-3 items-center">
+        <a href="/products/tumbler-20oz" class="btn btn-primary text-base">Personalize yours — {price}</a>
+        <span class="text-sm text-steel">Free US shipping</span>
+      </div>
+      <ul class="mt-6 space-y-2 text-sm text-steel">
+        <li>✓ Made to order by a US print partner</li>
+        <li>✓ Proof checked by hand before production</li>
+        <li>✓ <strong class="text-white">{SITE.remakePromise}</strong></li>
+      </ul>
+    </div>
+    <div>
+      <TumblerPreview id="hero-preview" static={{ line1: 'Miller', line2: '12 DEC 2026' }} />
+      <p class="text-xs text-center text-[#6f757c] mt-2">Drawing — real sample photos coming soon.</p>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-coal">
+    <div class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-xl font-bold text-steel-bright">How it works</h2>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-3">
+        <li class="card p-5"><p class="text-steel text-sm">1</p><p class="font-semibold text-white mt-1">Personalize</p><p class="text-sm text-steel mt-2">Type a name, pick a date or coordinates, choose a font. See it on the tumbler as you type.</p></li>
+        <li class="card p-5"><p class="text-steel text-sm">2</p><p class="font-semibold text-white mt-1">We check your proof</p><p class="text-sm text-steel mt-2">We email you exactly what will be engraved, with {SITE.changeWindowHours} hours to reply. Then a person checks it.</p></li>
+        <li class="card p-5"><p class="text-steel text-sm">3</p><p class="font-semibold text-white mt-1">Engraved &amp; shipped</p><p class="text-sm text-steel mt-2">Made to order and shipped by USPS, with tracking. APO/FPO/DPO addresses welcome.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-12 grid gap-8 lg:grid-cols-2">
+    <div>
+      <h2 class="text-xl font-bold text-steel-bright">Made for the moments that matter</h2>
+      <p class="mt-3 text-steel">Retirements, promotions, PCS moves, homecomings, anniversaries. Put the name and the date on something they'll actually use every day.</p>
+    </div>
+    <div class="card p-5">
+      <h2 class="font-semibold text-steel-bright">Questions people ask</h2>
+      <ul class="mt-3 space-y-2 text-sm text-steel">
+        <li><strong class="text-white">What if there's a typo?</strong> You confirm the spelling twice, get a proof email, and we check it by hand. If we make a mistake, we remake it free.</li>
+        <li><strong class="text-white">Can I add a branch name or logo?</strong> No — those need a license. Names, dates and coordinates are fine.</li>
+        <li><strong class="text-white">APO/FPO?</strong> Yes. Allow extra time; tracking can stop updating at the military hub.</li>
+      </ul>
+      <a class="inline-block mt-4 underline text-sm text-steel" href="/faq">All FAQs</a>
+    </div>
+  </section>
+</Base>

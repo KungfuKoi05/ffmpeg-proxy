@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+import { DELIVERY } from '../lib/delivery';
+import { LETTER_HEIGHT_MM } from '../config/catalog';
+const p = DELIVERY.productionBusinessDays;
+const apo = DELIVERY.apoTransitBusinessDays;
+---
+<Base title="FAQ">
+  <article class="mx-auto max-w-3xl px-4 py-10 prose-store">
+    <h1 class="text-2xl font-bold text-steel-bright">Frequently asked questions</h1>
+
+    <h2>How does the engraving look?</h2>
+    <p>The laser burns through the matte black coating, so your text shows as bright steel on matte black. It is not colour printing. Letters are at least {LETTER_HEIGHT_MM.min} mm tall so they're readable at arm's length. <em>A close-up photo of the real engraving goes here once the sample arrives.</em></p>
+
+    <h2>What if I make a typo?</h2>
+    <p>Three safety nets: you re-type the name before checkout, we email you a proof showing exactly what will be engraved (with any date spelled out), and you have {SITE.changeWindowHours} hours to reply with a change. After that window closes we check it by hand and send it to engraving. Once engraving starts, the text can't be changed.</p>
+
+    <h2>What if you make a mistake?</h2>
+    <p>{SITE.remakePromise} If what arrives doesn't match your confirmed proof, or it arrives damaged, <a class="underline" href="/contact">contact us</a> with a photo.</p>
+
+    <h2>Can I put a branch name, rank or logo on it?</h2>
+    <p>No. Military branch names, insignia and logos need a license, so we can't engrave them. Names, dates and coordinates are fine.</p>
+
+    <h2>How long does it take?</h2>
+    <p>One business day for your proof check, then {p[0]}–{p[1]} business days to make, then USPS delivery. The product page shows an "arrives by" date for your order. {!DELIVERY.verified && <span class="badge-unverified">UNVERIFIED</span>}</p>
+
+    <h2>Do you ship to APO/FPO/DPO?</h2>
+    <p>Yes, by USPS. Allow {apo[0]}–{apo[1]} business days. {!DELIVERY.verified && <span class="badge-unverified">UNVERIFIED</span>} Tracking usually stops updating once the package reaches the military mail hub — that's normal, and it is still moving.</p>
+
+    <h2>Can I return it?</h2>
+    <p>Because each tumbler is made for you, personalized items can't be returned unless we or our print partner made a mistake. See <a class="underline" href="/shipping-returns">Shipping &amp; Returns</a>.</p>
+
+    <h2>Can I order in bulk?</h2>
+    <p>Yes — use the <a class="underline" href="/bulk">bulk order form</a> and we'll reply personally.</p>
+  </article>
+</Base>
