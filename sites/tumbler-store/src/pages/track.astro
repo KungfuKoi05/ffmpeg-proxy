@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { CUSTOMER_STEPS } from '../lib/order-steps';
+---
+<Base title="Track your order" noindex>
+  <div class="mx-auto max-w-2xl px-4 py-10">
+    <h1 class="text-2xl font-bold text-steel-bright">Track your order</h1>
+    <p class="text-steel mt-2">Enter the order number from your email and the email address you used.</p>
+    <form id="track-form" class="card p-5 mt-6 grid gap-4 sm:grid-cols-[1fr_1.4fr_auto] sm:items-end" novalidate>
+      <div>
+        <label class="field-label" for="order">Order number</label>
+        <input id="order" name="order" class="input uppercase" autocomplete="off" required />
+      </div>
+      <div>
+        <label class="field-label" for="track-email">Email</label>
+        <input id="track-email" name="email" type="email" class="input" autocomplete="email" required />
+      </div>
+      <button class="btn btn-primary" type="submit">Look up</button>
+    </form>
+    <p id="track-error" class="field-error mt-3" role="alert"></p>
+
+    <section id="track-result" hidden class="card p-5 mt-6 space-y-4" aria-live="polite">
+      <h2 class="font-semibold text-steel-bright">Order <span data-order></span> — <span data-step-label></span></h2>
+      <p class="text-sm text-[#ffd27a]" data-note hidden></p>
+      <ol class="grid grid-cols-5 gap-1 text-[11px] sm:text-xs text-center" data-steps>
+        {CUSTOMER_STEPS.map((s) => (
+          <li class="flex flex-col items-center gap-1">
+            <span class="w-full h-1.5 rounded bg-gunmetal" data-bar></span>
+            <span class="text-[#9aa0a6]" data-label>{s}</span>
+          </li>
+        ))}
+      </ol>
+      <p class="text-sm" data-tracking hidden>Tracking: <a class="underline" target="_blank" rel="noopener" data-tracking-link></a></p>
+      <ul class="text-sm text-steel space-y-1" data-items></ul>
+      <p class="text-xs text-[#9aa0a6]">APO/FPO/DPO: tracking usually stops updating once the package reaches the military mail hub. That's normal — it is still moving.</p>
+    </section>
+  </div>
+  <script>
+    import '../scripts/track-page';
+  </script>
+</Base>

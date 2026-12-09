@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Cart" noindex>
+  <div class="mx-auto max-w-3xl px-4 py-8">
+    <h1 class="text-2xl font-bold text-steel-bright">Your cart</h1>
+    <div id="cart-empty" hidden class="card p-6 mt-6 text-center">
+      <p class="text-steel">Your cart is empty.</p>
+      <a href="/products/tumbler-20oz" class="btn btn-primary mt-4">Personalize a tumbler</a>
+    </div>
+    <div id="cart-full" hidden class="mt-6 space-y-6">
+      <ul id="cart-items" class="space-y-3"></ul>
+      <div class="card p-4 space-y-2 text-sm">
+        <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal">—</span></div>
+        <div class="flex justify-between"><span>Shipping (US)</span><span>Free</span></div>
+        <div class="flex justify-between font-semibold text-base text-white border-t border-line pt-2"><span>Total</span><span id="cart-total">—</span></div>
+        <p class="text-xs text-[#9aa0a6]">Prices are confirmed by our server at checkout. US addresses only (APO/FPO/DPO included).</p>
+      </div>
+      <div>
+        <label class="field-label" for="email">Email for your proof and tracking (optional — you can also enter it on the payment page)</label>
+        <input id="email" type="email" class="input" autocomplete="email" />
+      </div>
+      <button id="checkout" class="btn btn-primary w-full text-base">Checkout securely</button>
+      <p id="checkout-error" class="field-error" role="alert"></p>
+      <p class="text-xs text-center text-[#9aa0a6]">Payment is handled by Stripe. We never see your card number.</p>
+    </div>
+  </div>
+  <script>
+    import '../scripts/cart-page';
+  </script>
+</Base>

@@ -1,0 +1,30 @@
+---
+// Plain-language draft. Not legal advice — owner to review before launch.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+<Base title="Privacy">
+  <article class="mx-auto max-w-3xl px-4 py-10 prose-store">
+    <h1 class="text-2xl font-bold text-steel-bright">Privacy</h1>
+    <p class="text-xs text-[#9aa0a6]">Draft — pending owner review.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li>Your engraving text, font and options — so we can make your order and check the proof.</li>
+      <li>Your name, email and shipping address — entered on Stripe's checkout page, so we can ship and email you.</li>
+      <li>Messages you send through the contact or bulk forms.</li>
+    </ul>
+    <p>We never see or store your card number. Your cart is kept only in your own browser until you check out.</p>
+    <h2>Who we share it with</h2>
+    <ul>
+      <li><strong>Stripe</strong> — processes your payment.</li>
+      <li><strong>Printify</strong> and its print provider — receive your engraving and shipping address to make and ship your order.</li>
+      <li><strong>Netlify</strong> — hosts this site, stores order records and form messages.</li>
+      <li>Our email provider — sends your proof and order emails.</li>
+    </ul>
+    <p>We don't sell your information or use it for advertising.</p>
+    <h2>How long we keep it</h2>
+    <p>Order records are kept as long as needed for the order, remakes, and tax and accounting records.</p>
+    <h2>Your choices</h2>
+    <p>Email <a class="underline" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a> to see, correct or delete your information (we may need to keep some records the law requires).</p>
+  </article>
+</Base>

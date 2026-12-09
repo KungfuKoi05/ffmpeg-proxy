@@ -1,0 +1,24 @@
+---
+import { SITE } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-line mt-16">
+  <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 sm:grid-cols-3 text-sm">
+    <div>
+      <p class="font-bold tracking-[0.18em] uppercase text-steel-bright">{SITE.brandName}</p>
+      <p class="text-[#9aa0a6] mt-2">Made to order. Every engraving is checked by a person before it is made.</p>
+    </div>
+    <ul class="space-y-2">
+      <li><a class="text-steel hover:text-white" href="/shipping-returns">Shipping &amp; Returns</a></li>
+      <li><a class="text-steel hover:text-white" href="/faq">FAQ</a></li>
+      <li><a class="text-steel hover:text-white" href="/track">Track your order</a></li>
+      <li><a class="text-steel hover:text-white" href="/bulk">Bulk orders</a></li>
+    </ul>
+    <ul class="space-y-2">
+      <li><a class="text-steel hover:text-white" href="/contact">Contact</a></li>
+      <li><a class="text-steel hover:text-white" href="/privacy">Privacy</a></li>
+      <li><a class="text-steel hover:text-white" href="/terms">Terms</a></li>
+    </ul>
+  </div>
+  <p class="text-center text-xs text-[#6f757c] pb-8">© {year} {SITE.brandName}</p>
+</footer>

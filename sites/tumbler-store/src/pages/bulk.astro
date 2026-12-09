@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Bulk orders">
+  <div class="mx-auto max-w-xl px-4 py-10">
+    <h1 class="text-2xl font-bold text-steel-bright">Bulk orders</h1>
+    <p class="text-steel mt-2">Teams, retirements, unit events, weddings. Tell us what you need and we'll reply with a quote. No automatic pricing — a person answers.</p>
+    <form name="bulk" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" class="card p-5 mt-6 space-y-4">
+      <input type="hidden" name="form-name" value="bulk" />
+      <p hidden><label>Don't fill this out: <input name="bot-field" /></label></p>
+      <div><label class="field-label" for="b-name">Name</label><input id="b-name" name="name" class="input" required maxlength="100" autocomplete="name" /></div>
+      <div><label class="field-label" for="b-email">Email</label><input id="b-email" name="email" type="email" class="input" required maxlength="200" autocomplete="email" /></div>
+      <div class="grid grid-cols-2 gap-4">
+        <div><label class="field-label" for="b-qty">Quantity</label><input id="b-qty" name="quantity" type="number" min="3" max="10000" class="input" required /></div>
+        <div><label class="field-label" for="b-date">Date needed</label><input id="b-date" name="date_needed" type="date" class="input" /></div>
+      </div>
+      <div><label class="field-label" for="b-message">Details</label><textarea id="b-message" name="message" class="input" rows="5" maxlength="2000" placeholder="Names list, one engraving for all, deadline…"></textarea></div>
+      <p class="text-xs text-[#9aa0a6]">Branch names, insignia and logos need a license and can't be engraved.</p>
+      <button class="btn btn-primary w-full" type="submit">Send inquiry</button>
+    </form>
+  </div>
+</Base>

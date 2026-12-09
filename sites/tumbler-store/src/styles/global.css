@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #111111;
+  --color-coal: #1a1c1f;
+  --color-gunmetal: #2a2e33;
+  --color-steel: #c9ccd1;
+  --color-steel-bright: #e6e8eb;
+  --color-line: #33373d;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Engraving fonts: the same subset files the server uses to make the engraving artwork. */
+@font-face { font-family: "Engrave Clean Sans"; src: url("/fonts/clean-sans.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Engrave Classic Serif"; src: url("/fonts/classic-serif.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Engrave Mono"; src: url("/fonts/mono.ttf") format("truetype"); font-display: swap; }
+
+html { background: var(--color-ink); color: var(--color-steel-bright); }
+body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-steel-bright); outline-offset: 2px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .5rem; padding: .8rem 1.2rem; font-weight: 600; transition: background-color .15s; }
+.btn-primary { background: var(--color-steel-bright); color: var(--color-ink); }
+.btn-primary:hover { background: #ffffff; }
+.btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+.btn-ghost { border: 1px solid var(--color-line); color: var(--color-steel-bright); }
+.btn-ghost:hover { background: var(--color-gunmetal); }
+.card { background: var(--color-coal); border: 1px solid var(--color-line); border-radius: .75rem; }
+.field-label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .35rem; color: var(--color-steel-bright); }
+.field-help { font-size: .8rem; color: #9aa0a6; margin-top: .3rem; }
+.field-error { font-size: .85rem; color: #ff8a80; margin-top: .3rem; }
+.input { width: 100%; background: var(--color-ink); border: 1px solid var(--color-line); border-radius: .5rem; padding: .7rem .8rem; color: var(--color-steel-bright); font-size: 1rem; }
+.input:focus { border-color: var(--color-steel); outline: none; }
+.input[aria-invalid="true"] { border-color: #ff8a80; }
+.choice { display: flex; align-items: center; gap: .6rem; border: 1px solid var(--color-line); border-radius: .5rem; padding: .65rem .8rem; cursor: pointer; }
+.choice:has(input:checked) { border-color: var(--color-steel-bright); background: var(--color-gunmetal); }
+.choice:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+.prose-store h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: .5rem; color: var(--color-steel-bright); }
+.prose-store p, .prose-store li { color: #c4c8cd; line-height: 1.65; margin-bottom: .75rem; }
+.prose-store ul { list-style: disc; padding-left: 1.25rem; }
+.badge-unverified { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: #ffd27a; border: 1px solid #6b5a2e; border-radius: .25rem; padding: 0 .35rem; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--color-steel-bright); outline-offset: 2px; }

@@ -1,0 +1,44 @@
+---
+// Live preview drawn at true proportion: 1 SVG unit = 1 mm.
+// The text positions come from src/lib/layout.ts — the same layout used for the
+// engraving file sent to Printify. This is a local drawing, not a Printify preview.
+import { ENGRAVE_AREA } from '../config/catalog';
+interface Props { id?: string; static?: { line1: string; line2?: string } }
+const { id = 'preview', static: demo } = Astro.props;
+const areaX = 60 - ENGRAVE_AREA.widthMm / 2;
+const areaY = 58;
+---
+<figure class="card p-4" id={id} data-area-x={areaX} data-area-y={areaY}>
+  <svg viewBox="0 0 120 232" class="w-full max-w-[220px] sm:max-w-[300px] lg:max-w-[360px] mx-auto block" role="img" aria-label="Preview of the engraved tumbler">
+    <defs>
+      <linearGradient id={`${id}-body`} x1="0" x2="1">
+        <stop offset="0" stop-color="#0b0b0b" />
+        <stop offset=".45" stop-color="#232323" data-tone />
+        <stop offset="1" stop-color="#0b0b0b" />
+      </linearGradient>
+      <linearGradient id={`${id}-steel`} x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#f2f3f5" />
+        <stop offset="1" stop-color="#b9bec4" />
+      </linearGradient>
+    </defs>
+    <rect x="13" y="4" width="94" height="18" rx="4" fill="#1c1c1c" stroke="#3a3a3a" stroke-width=".6" />
+    <rect x="70" y="8" width="22" height="5" rx="2.5" fill="#0d0d0d" />
+    <path d="M16 23 H104 L95 222 Q94 228 88 228 H32 Q26 228 25 222 Z" fill={`url(#${id}-body)`} stroke="#3a3a3a" stroke-width=".6" data-body />
+    <rect x={areaX} y={areaY} width={ENGRAVE_AREA.widthMm} height={ENGRAVE_AREA.heightMm} fill="none" stroke="#5b6066" stroke-width=".35" stroke-dasharray="1.5 1.5" />
+    <g fill={`url(#${id}-steel)`} text-anchor="middle">
+      <text data-line="0" x="60" y={areaY + 30} font-size="12" font-family="Engrave Clean Sans">{demo?.line1 ?? ''}</text>
+      <text data-line="1" x="60" y={areaY + 44} font-size="8" font-family="Engrave Clean Sans">{demo?.line2 ?? ''}</text>
+    </g>
+    <g stroke="#9aa0a6" stroke-width=".4">
+      <line x1="110" y1={areaY} x2="110" y2={areaY + 10} />
+      <line x1="108.5" y1={areaY} x2="111.5" y2={areaY} />
+      <line x1="108.5" y1={areaY + 10} x2="111.5" y2={areaY + 10} />
+    </g>
+    <text x="110" y={areaY + 15} font-size="3.2" fill="#9aa0a6" font-family="system-ui" text-anchor="middle">10 mm</text>
+  </svg>
+  <figcaption class="mt-3 text-xs text-[#9aa0a6] leading-relaxed">
+    Preview — the laser burns through the black coating, so your text shows as bright steel on matte black. Not full colour.
+    <span class="block mt-1" data-scale-note>Dashed box = engraving area.</span>
+    {!ENGRAVE_AREA.verified && <span class="badge-unverified mt-1">UNVERIFIED engraving-area size</span>}
+  </figcaption>
+</figure>

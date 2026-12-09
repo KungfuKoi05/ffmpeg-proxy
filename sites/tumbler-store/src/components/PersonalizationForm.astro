@@ -1,0 +1,148 @@
+---
+import { ENGRAVING_FONTS, LAYOUTS, VARIANTS, LETTER_HEIGHT_MM } from '../config/catalog';
+import { DATE_FORMATS, DEFAULT_DATE_FORMAT } from '../lib/dates';
+import { LIMITS } from '../lib/validation';
+import { MAX_TOTAL_QUANTITY } from '../lib/pricing';
+import { SITE } from '../config/site';
+
+const colours = [...new Map(VARIANTS.map((v) => [v.colour, v])).values()];
+const sizes = [...new Map(VARIANTS.map((v) => [v.size, v])).values()];
+const isAvail = (pred: (v: (typeof VARIANTS)[number]) => boolean) => VARIANTS.some((v) => v.available && pred(v));
+---
+<form id="personalize" class="space-y-6" novalidate>
+  <fieldset>
+    <legend class="field-label">Colour</legend>
+    <div class="grid grid-cols-2 gap-2">
+      {colours.map((v, i) => (
+        <label class="choice">
+          <input type="radio" name="colour" value={v.colour} checked={i === 0} disabled={!isAvail((x) => x.colour === v.colour)} />
+          <span class="w-4 h-4 rounded-full border border-line" style={`background:${v.colourHex}`}></span>
+          <span>{v.colour}{!isAvail((x) => x.colour === v.colour) && <span class="text-xs text-[#9aa0a6]"> — coming soon</span>}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="grid grid-cols-2 gap-4">
+    <fieldset>
+      <legend class="field-label">Size</legend>
+      <div class="space-y-2">
+        {sizes.map((v, i) => (
+          <label class="choice">
+            <input type="radio" name="size" value={v.size} checked={i === 0} disabled={!isAvail((x) => x.size === v.size)} />
+            <span>{v.size}{!isAvail((x) => x.size === v.size) && <span class="text-xs text-[#9aa0a6]"> — coming soon</span>}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div>
+      <label class="field-label" for="quantity">Quantity</label>
+      <select id="quantity" name="quantity" class="input">
+        {Array.from({ length: MAX_TOTAL_QUANTITY }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
+      </select>
+      <p class="field-help">Up to {MAX_TOTAL_QUANTITY} per order. Same engraving on each.</p>
+    </div>
+  </div>
+
+  <div>
+    <label class="field-label" for="line1">Line 1 — name or text <span class="text-[#ff8a80]">*</span></label>
+    <input id="line1" name="line1" class="input" maxlength={LIMITS.line1Max} autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. Miller" aria-describedby="line1-help" />
+    <p class="field-help" id="line1-help"><span data-count-for="line1">0</span>/{LIMITS.line1Max} · letters, numbers, spaces and . , - ' &amp; / only. Capitals are engraved exactly as typed.</p>
+    <p class="field-error" data-error-for="line1" role="alert"></p>
+  </div>
+
+  <fieldset>
+    <legend class="field-label">Line 2 (optional)</legend>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <label class="choice"><input type="radio" name="line2Type" value="none" checked /> None</label>
+      <label class="choice"><input type="radio" name="line2Type" value="date" /> Date</label>
+      <label class="choice"><input type="radio" name="line2Type" value="coordinates" /> Coordinates</label>
+      <label class="choice"><input type="radio" name="line2Type" value="custom" /> Custom</label>
+    </div>
+
+    <div data-show-for="date" hidden class="mt-3 grid sm:grid-cols-2 gap-3">
+      <div>
+        <label class="field-label" for="dateIso">Date</label>
+        <input id="dateIso" name="dateIso" type="date" class="input" min="1900-01-01" max="2100-12-31" />
+      </div>
+      <div>
+        <label class="field-label" for="dateFormat">Engraved as</label>
+        <select id="dateFormat" name="dateFormat" class="input">
+          {DATE_FORMATS.map((f) => <option value={f.id} selected={f.id === DEFAULT_DATE_FORMAT}>{f.label}</option>)}
+        </select>
+      </div>
+      <p class="sm:col-span-2 text-sm text-steel-bright" data-date-spelled aria-live="polite"></p>
+      <p class="sm:col-span-2 field-error" data-error-for="dateIso" role="alert"></p>
+    </div>
+
+    <div data-show-for="text" hidden class="mt-3">
+      <label class="field-label" for="line2Text" data-line2-label>Line 2</label>
+      <input id="line2Text" name="line2Text" class="input" maxlength={LIMITS.line2Max} autocomplete="off" spellcheck="false" />
+      <p class="field-help"><span data-count-for="line2Text">0</span>/{LIMITS.line2Max} <span data-coords-hint hidden>· e.g. 47.11N 122.44W (no degree symbol)</span></p>
+      <p class="field-error" data-error-for="line2Text" role="alert"></p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="field-label">Font</legend>
+    <div class="grid grid-cols-3 gap-2">
+      {ENGRAVING_FONTS.map((f, i) => (
+        <label class="choice flex-col !items-start">
+          <input type="radio" name="font" value={f.id} checked={i === 0} class="sr-only" />
+          <span class="text-2xl" style={`font-family:'${f.cssFamily}'`}>Aa 12</span>
+          <span class="text-xs text-[#9aa0a6]">{f.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend class="field-label">Layout</legend>
+    <div class="grid grid-cols-2 gap-2">
+      {LAYOUTS.map((l, i) => (
+        <label class="choice"><input type="radio" name="layout" value={l.id} checked={i === 0} /> {l.label}</label>
+      ))}
+    </div>
+    <p class="field-help">Text is sized to fit, but never smaller than {LETTER_HEIGHT_MM.min} mm tall so it stays readable.</p>
+    <p class="field-error" data-error-for="layoutFit" role="alert"></p>
+  </fieldset>
+
+  {SITE.giftNoteEnabled && (
+    <fieldset>
+      <label class="choice"><input type="checkbox" id="isGift" name="isGift" /> This is a gift</label>
+      <div data-gift hidden class="mt-2">
+        <label class="field-label" for="giftMessage">Gift note (optional)</label>
+        <textarea id="giftMessage" name="giftMessage" class="input" maxlength={LIMITS.giftMax} rows="3"></textarea>
+        <p class="field-help">Up to {LIMITS.giftMax} characters.</p>
+        <p class="field-error" data-error-for="giftMessage" role="alert"></p>
+      </div>
+    </fieldset>
+  )}
+
+  <section class="card p-4 space-y-4" aria-labelledby="confirm-heading">
+    <h2 id="confirm-heading" class="font-semibold text-steel-bright">Check your engraving</h2>
+    <div class="rounded-lg border border-[#6b5a2e] bg-[#1f1a0d] p-3 text-sm" data-summary aria-live="polite">
+      We will engrave exactly: <strong data-summary-text>—</strong>
+    </div>
+    <div>
+      <label class="field-label" for="confirmLine1">Type Line 1 again, exactly <span class="text-[#ff8a80]">*</span></label>
+      <input id="confirmLine1" name="confirmLine1" class="input" maxlength={LIMITS.line1Max} autocomplete="off" spellcheck="false" />
+      <p class="field-help">Spelling mistakes are the most common problem with engraved gifts. Re-typing catches them.</p>
+      <p class="field-error" data-error-for="confirmLine1" role="alert"></p>
+    </div>
+    <div data-confirm-line2 hidden>
+      <label class="choice"><input type="checkbox" id="confirmLine2" name="confirmLine2" /> <span>Line 2 is correct: <strong data-line2-echo></strong></span></label>
+      <p class="field-error" data-error-for="confirmLine2" role="alert"></p>
+    </div>
+    <div>
+      <label class="choice"><input type="checkbox" id="confirmSpelling" name="confirmSpelling" /> I confirm the spelling above is correct.</label>
+      <p class="field-error" data-error-for="confirmSpelling" role="alert"></p>
+    </div>
+  </section>
+
+  <div>
+    <button type="submit" class="btn btn-primary w-full text-base" id="add-to-cart">Add to cart</button>
+    <p class="field-error text-center" id="form-status" role="alert"></p>
+    <p class="text-center text-sm text-steel mt-3">{SITE.remakePromise}</p>
+  </div>
+</form>
