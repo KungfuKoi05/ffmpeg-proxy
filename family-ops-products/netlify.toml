@@ -1,0 +1,11 @@
+# Netlify: set the site's base directory to "family-ops-products" (this repo has other code at its root).
+# No build step: the site is static files.
+# Do not deploy until Koi confirms the Etsy listing is live.
+[build]
+  publish = "site"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

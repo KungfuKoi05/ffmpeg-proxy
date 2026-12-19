@@ -1,0 +1,17 @@
+# Federal holidays (OBSERVED dates) that can move a military payday.
+# Checked against OPM's 2027 list on 2026-12-18. All 11 OPM dates match.
+# 2027-12-31 is New Year's Day 2028 (Saturday) observed on Friday; OPM lists it under 2028.
+# 2027-01-01 is included because it moves the payday for Dec 16-31, 2026.
+holidays:
+  - 2027-01-01  # New Year's Day
+  - 2027-01-18  # Martin Luther King Jr. Day
+  - 2027-02-15  # Washington's Birthday
+  - 2027-05-31  # Memorial Day
+  - 2027-06-18  # Juneteenth (Jun 19 is Saturday)
+  - 2027-07-05  # Independence Day (Jul 4 is Sunday)
+  - 2027-09-06  # Labor Day
+  - 2027-10-11  # Columbus Day
+  - 2027-11-11  # Veterans Day
+  - 2027-11-25  # Thanksgiving
+  - 2027-12-24  # Christmas (Dec 25 is Saturday)
+  - 2027-12-31  # New Year's Day 2028 observed

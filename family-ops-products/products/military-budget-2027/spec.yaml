@@ -1,0 +1,158 @@
+# Single source of truth for the workbook's tabs, colors, labels and short hint lines.
+# Koi: every buyer-facing word in the workbook that is not in docs/start_here_koi.md lives here.
+# Edit freely, then run `python products/military-budget-2027/build_workbook.py`.
+# Layout (which row/column holds what) stays in build_workbook.py, because the tests check it.
+
+product_name: "Military Family Budget & Paycheck Planner 2027"
+disclaimer: >-
+  For planning only. Not financial, tax or legal advice. Enter your own figures;
+  do not share your LES with anyone, including the seller.
+example_note: "EXAMPLE ONLY: fictional numbers, not real pay rates."
+compatibility: >-
+  Made for Excel (Windows, Mac, mobile app) and Google Sheets. No macros. Not tested in Apple Numbers.
+
+# Tab colors by group (hex, no #)
+colors:
+  start: "1F3A5F"   # navy
+  setup: "2E75B6"   # blue: fill these in once
+  check: "2E8B57"   # green: look here on payday
+  track: "7B4FA0"   # purple: log as you go
+  life: "D9822B"    # orange: only when it applies
+
+# Tabs in the order buyers see them, left to right.
+# step: shows "Step N of 4" on setup tabs. next: the "Next" link at the top of the tab.
+tabs:
+  - name: "Start Here"
+    group: start
+    title: "Military Family Budget & Paycheck Planner 2027"
+    what: "Setup checklist, map of your LES, and links to every tab."
+    when: "First"
+  - name: "Settings"
+    group: setup
+    step: 1
+    next: "Bills"
+    title: "Step 1: Your pay"
+    hint: "Type in the blue cells. Copy monthly amounts from your LES. Gray cells add up by themselves."
+    what: "Your pay from the LES, raise %, spouse income, deployment switch, your categories."
+    when: "Once, then when your LES changes"
+  - name: "Bills"
+    group: setup
+    step: 2
+    next: "Savings"
+    title: "Step 2: Your bills"
+    hint: "One row per monthly bill. The planner finds the payday that pays each one."
+    what: "Monthly bills, due days, and which payday covers each one."
+    when: "Once, then when a bill changes"
+  - name: "Savings"
+    group: setup
+    step: 3
+    next: "Debt"
+    title: "Step 3: Savings goals"
+    hint: "Give each goal a target and a date. The planner splits it across the paydays left."
+    what: "Savings goals and how much to set aside each payday."
+    when: "Once, then add goals any time"
+  - name: "Debt"
+    group: setup
+    step: 4
+    next: "Simple Mode"
+    title: "Step 4: Debts (skip if none)"
+    hint: "Enter each debt once. Payments you log on Transactions lower the balance by themselves."
+    what: "Snowball or avalanche payoff order and your debt-free month."
+    when: "Once, then log payments on Transactions"
+  - name: "Simple Mode"
+    group: check
+    title: "Simple Mode: your next paycheck"
+    hint: "Nothing to set up here. It reads your other tabs. Pick a different payday in the blue cell to look ahead."
+    what: "One screen: next payday, bills it must cover, and what's left to spend."
+    when: "Every payday"
+  - name: "Paycheck Plan"
+    group: check
+    title: "Paycheck Plan (1st & 15th)"
+    hint: "One row per payday. Left to spend = money in minus bills before the next payday, savings and extra debt. Red = short."
+    what: "Every 2027 payday side by side, with any short paycheck in red."
+    when: "Every payday, and when planning ahead"
+  - name: "Dashboard"
+    group: check
+    title: "Dashboard"
+    hint: "Pick a month in the blue cell."
+    what: "Charts, top spending, debt-free month, PCS money still owed, the year by month."
+    when: "Once a month"
+  - name: "Transactions"
+    group: track
+    title: "Transactions"
+    hint: "Log money in and out. In/Out left blank counts as Out. If it paid a bill or a debt, pick it so nothing is counted twice."
+    what: "Your spending log. Sorts each entry into its pay period by itself."
+    when: "As you spend (optional)"
+  - name: "LES Check"
+    group: track
+    title: "LES Check"
+    hint: "Each month, copy these lines from your LES. Anything that changed from last month turns orange."
+    what: "Catches BAH, deduction or net-pay changes from month to month."
+    when: "When each LES comes out"
+  - name: "Payday Calendar"
+    group: check
+    title: "2027 Payday Calendar"
+    hint: "Dates follow the standard rule (1st and 15th, earlier if a weekend or holiday). DFAS can change dates. Check myPay."
+    what: "All 2027 paydays, early ones in orange. Override any date if DFAS moves one."
+    when: "When you want to check a date"
+  - name: "PCS"
+    group: life
+    title: "PCS & Reimbursements"
+    hint: "Track what the move costs you and what you're still owed. This tab tracks money. Your finance office decides what you're entitled to."
+    what: "Move costs, money owed back to you, overdue claims, advance-pay repayment."
+    when: "When you move"
+  - name: "Deployment"
+    group: life
+    title: "Deployment Mode"
+    hint: "Turn Deployment Mode on in Settings and enter the deployment pays from your LES. Spending changes go in the table on the right."
+    what: "Deployment pays and spending changes, only on paydays inside the window."
+    when: "When deployed"
+
+# The 4-step setup checklist on Start Here (labels only; status is calculated).
+setup_steps:
+  - {tab: "Settings", label: "Your pay from your LES"}
+  - {tab: "Bills", label: "Your monthly bills"}
+  - {tab: "Savings", label: "A savings goal with a date"}
+  - {tab: "Debt", label: "Your debts (skip if none)"}
+
+# LES -> Settings map on Start Here. "les" is common wording; buyers' LES may say it differently.
+les_map:
+  - {les: "ENTITLEMENTS: BASE PAY", goes: "Base Pay", row: 10}
+  - {les: "ENTITLEMENTS: BAH", goes: "BAH", row: 11}
+  - {les: "ENTITLEMENTS: BAS", goes: "BAS", row: 12}
+  - {les: "ENTITLEMENTS: COLA or OHA", goes: "COLA / OHA", row: 13}
+  - {les: "ENTITLEMENTS: other pays (sea, jump, dive, etc.)", goes: "Special pay 1-3 (type the name too)", row: 14}
+  - {les: "DEDUCTIONS: federal tax (often FITW)", goes: "Federal tax", row: 21}
+  - {les: "DEDUCTIONS: state tax", goes: "State tax", row: 22}
+  - {les: "DEDUCTIONS: FICA-SOC SECURITY", goes: "Social Security", row: 23}
+  - {les: "DEDUCTIONS: FICA-MEDICARE", goes: "Medicare", row: 24}
+  - {les: "DEDUCTIONS: SGLI, FSGLI, AFRH, dental, TSP", goes: "The row with the same name", row: 25}
+  - {les: "DEDUCTIONS: debt or recoupment lines", goes: "Debt / Recoupment", row: 31}
+  - {les: "DEDUCTIONS: MID-MONTH-PAY", goes: "SKIP IT. That's your mid-month paycheck, not a cost."}
+  - {les: "ALLOTMENTS: each allotment", goes: "Allotment 1-3 (type the name too)", row: 36}
+
+# Short "where is this on my LES" notes next to Settings inputs (column F).
+settings_notes:
+  base_pay: "LES Entitlements"
+  raise_pct: "Enter once final; the raise first shows on the Jan 15 paycheck."
+  split: "50/50 works for most. Pick 'actual' to type each paycheck's real net."
+  mid_month_warning: "Skip MID-MONTH-PAY. It's a paycheck, not a cost."
+  plan_start: "Tip: Jan 1, 2027 plans the whole year."
+  starting_cash: "Money in the bank on your plan start date."
+  buffer_goal: "Money set aside for pay errors, recoupments or late reimbursements."
+  combat_fed_tax: "Only if your LES shows it. Leave blank to keep normal withholding."
+  other_income: "'Every 2 weeks' handles months with a 3rd paycheck."
+  categories: "Rename or add your own. The first three are fixed because the math uses them."
+
+# Spending categories. Core ones are locked (the math uses them); the rest are editable defaults.
+core_categories: ["Income", "Savings", "Debt payment"]
+default_categories: ["Housing", "Utilities", "Groceries", "Eating out", "Transportation", "Insurance",
+                     "Childcare", "Kids & school", "Phone & Internet", "Subscriptions", "Health",
+                     "Personal", "Pets", "Gifts & Holidays", "PCS/Moving", "Other"]
+category_slots: 30
+
+branches: ["Army", "Navy", "Air Force", "Marine Corps", "Space Force", "Coast Guard"]
+income_frequencies: ["Monthly", "Twice monthly", "Every 2 weeks", "One-time"]
+split_options: ["Split monthly net 50/50", "Enter actual net per paycheck"]
+reimbursement_types: ["DLA", "TLE", "PPM", "Per diem", "Mileage", "Other"]
+savings_presets: ["First $500 cushion", "DFAS surprise buffer", "Holiday/leave travel"]

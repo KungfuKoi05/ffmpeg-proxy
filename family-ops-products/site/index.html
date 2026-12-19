@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  CONFIG (Koi): replace these before deploying. Search and replace each word everywhere in this file.
+    PRODUCT_KEY       Payhip product key of the planner (from its Payhip URL: payhip.com/b/XXXX)
+    FREE_PRODUCT_KEY  Payhip product key of the free 2027 payday calendar
+  Do not deploy until the Etsy listing is live.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Military Family Budget &amp; Paycheck Planner 2027 (Excel + Google Sheets)</title>
+  <meta name="description" content="A paycheck-by-paycheck budget built around military pay: every 2027 payday on the right date, LES-style inputs, PCS and deployment tracking. Excel and Google Sheets.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="text/javascript" src="https://payhip.com/payhip.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Excel + Google Sheets &middot; 2027</p>
+      <h1>Know what every military paycheck has to cover, before it lands.</h1>
+      <ul class="benefits">
+        <li><strong>Every 2027 payday on the right date.</strong> 1st and 15th, moved earlier for weekends and federal holidays. All 7 early paydays marked.</li>
+        <li><strong>Set up like your LES.</strong> Entitlements, deductions and allotments go in the same order you see them.</li>
+        <li><strong>One screen on payday.</strong> The bills this check covers and what&rsquo;s left to spend, plus PCS and deployment tracking.</li>
+      </ul>
+      <div class="cta">
+        <a href="https://payhip.com/b/PRODUCT_KEY" class="payhip-buy-button button" data-theme="none" data-product="PRODUCT_KEY">Get the planner</a>
+        <a href="https://payhip.com/b/FREE_PRODUCT_KEY" class="payhip-buy-button button secondary" data-theme="none" data-product="FREE_PRODUCT_KEY">Free 2027 payday calendar</a>
+      </div>
+      <p class="price">Launch price $14 through Jan 31, 2027. Regular price $19 from Feb 1.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap" aria-labelledby="see">
+      <h2 id="see">What it looks like</h2>
+      <p class="muted">Real screenshots of the example file. Every number in them is fictional.</p>
+      <figure>
+        <img src="images/simple-mode.jpg" width="972" height="1400" loading="lazy"
+             alt="Simple Mode tab: next payday Thu Dec 31, 2026, $2,547 coming in, $2,088 of bills before the next payday, $459 left to spend, and the four bills listed by name.">
+        <figcaption>Simple Mode: the one screen to check on payday. Pick any payday to look ahead.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/payday-calendar.jpg" width="681" height="870" loading="lazy"
+             alt="Payday Calendar tab listing all 25 paydays from Dec 31, 2026 to Dec 30, 2027, each with its standard date and actual payday, early paydays highlighted in orange.">
+        <figcaption>All 25 paydays. Orange = paid early. You can override any date if DFAS moves one.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/dashboard.jpg" width="1400" height="916" loading="lazy"
+             alt="Dashboard tab with this month's income and spending, top spending categories, next paydays, debt-free month, PCS money still owed, and a chart of left-to-spend for every 2027 payday.">
+        <figcaption>Dashboard: the month at a glance, debt-free month, PCS money still owed.</figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap" aria-labelledby="get">
+      <h2 id="get">What you get</h2>
+      <ul>
+        <li>EXAMPLE file with a fictional family, so you can see how it works</li>
+        <li>BLANK file for your own numbers (Excel)</li>
+        <li>A PDF with buttons to make your own private Google Sheets copy</li>
+      </ul>
+      <p>Also inside: bills with due dates, a spending log that sorts itself into pay periods, debt snowball or avalanche, savings goals, a DFAS surprise buffer, a month-to-month LES check, a PCS money-back tracker and a deployment switch.</p>
+      <p class="muted">Made for Excel (Windows, Mac, mobile app) and Google Sheets. No macros. Not tested in Apple Numbers.</p>
+      <div class="cta">
+        <a href="https://payhip.com/b/PRODUCT_KEY" class="payhip-buy-button button" data-theme="none" data-product="PRODUCT_KEY">Get the planner</a>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <details>
+        <summary>Does it calculate my pay?</summary>
+        <p>No. There are no pay tables, BAH rates or tax math inside. You type the monthly amounts from your own LES, and the planner adds them up by payday.</p>
+      </details>
+      <details>
+        <summary>What if DFAS moves a payday?</summary>
+        <p>The dates follow the standard rule, and myPay has the final word. Type the real date in the &ldquo;Your override&rdquo; column on the Payday Calendar tab and every tab updates.</p>
+      </details>
+      <details>
+        <summary>Excel or Google Sheets?</summary>
+        <p>Either. You get the Excel files and a PDF with Google Sheets copy buttons. Same planner.</p>
+      </details>
+      <details>
+        <summary>Can I use it on my phone?</summary>
+        <p>Yes, in the Excel app or the Google Sheets app. Simple Mode is laid out for a phone screen.</p>
+      </details>
+      <details>
+        <summary>Is this financial advice?</summary>
+        <p>No. It tracks and adds up the numbers you enter. It never tells you what to do with your money.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>I designed this planner and wrote its instructions myself. I used AI tools to help build and check the spreadsheet formulas, and I tested every tab by hand.</p>
+    <p><strong>For planning only. Not financial, tax or legal advice. Enter your own figures; do not share your LES with anyone, including the seller.</strong></p>
+    <p class="muted">Not affiliated with or endorsed by the Department of Defense or DFAS. Version 1.0.0.</p>
+  </footer>
+</body>
+</html>

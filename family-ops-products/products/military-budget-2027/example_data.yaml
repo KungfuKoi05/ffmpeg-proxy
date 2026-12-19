@@ -1,0 +1,104 @@
+# EXAMPLE ONLY. Fictional round numbers. NOT real pay rates.
+# The example family deploys Mar-Aug 2027, then PCS-moves in the fall, so every tab has something to show.
+settings:
+  household: "Example Family (EXAMPLE ONLY)"
+  branch: Army
+  plan_start: 2027-01-01
+  base_pay: 3600
+  bah: 1800
+  bas: 400
+  cola: 0
+  special_pays: [["Special pay (example)", 150], ["", 0], ["", 0]]
+  other_entitlement: 0
+  deductions:
+    federal_tax: 250
+    state_tax: 0
+    social_security: 225
+    medicare: 55
+    sgli: 30
+    fsgli: 0
+    afrh: 1
+    tricare_dental: 15
+    tsp_traditional: 180
+    tsp_roth: 0
+    debt_recoupment: 0
+    other_deduction: 0
+  allotments: [["Savings allotment (example)", 100], ["", 0], ["", 0]]
+  raise_pct: null
+  split: "Split monthly net 50/50"
+  net_mid_override: null
+  net_end_override: null
+  other_income:
+    - {name: "Spouse job (example)", amount: 700, freq: "Every 2 weeks", first: 2027-01-08}
+    - {name: "", amount: null, freq: "", first: null}
+    - {name: "", amount: null, freq: "", first: null}
+  starting_cash: 2500
+  buffer_goal: 500
+  deployment:
+    mode: "On"   # On or Off. (Key is "mode", not "on": YAML reads a bare on: as true.)
+    start: 2027-03-01
+    end: 2027-08-01
+    hfp_idp: 400
+    fsa: 200
+    other: null
+    combat_fed_tax: null
+    budget_changes:
+      - {category: "Groceries", monthly: -150}
+      - {category: "Phone & Internet", monthly: 40}
+      - {category: "Gifts & Holidays", monthly: 60}
+
+bills:
+  - {name: "Rent (example)", amount: 1650, due_day: 1, category: "Housing", autopay: "Yes"}
+  - {name: "Car payment (example)", amount: 350, due_day: 10, category: "Transportation", autopay: "Yes"}
+  - {name: "Car insurance (example)", amount: 120, due_day: 20, category: "Insurance", autopay: "Yes"}
+  - {name: "Phone (example)", amount: 90, due_day: 22, category: "Phone & Internet", autopay: "Yes"}
+  - {name: "Internet (example)", amount: 70, due_day: 5, category: "Phone & Internet", autopay: "No"}
+  - {name: "Electric (example)", amount: 110, due_day: 28, category: "Utilities", autopay: "No"}
+  - {name: "Streaming (example)", amount: 18, due_day: 31, category: "Subscriptions", autopay: "Yes"}
+
+# dir: "In" or "Out" (blank counts as Out). bill/debt: pick the bill or debt it paid, so nothing counts twice.
+transactions:
+  - {date: 2026-12-31, desc: "Military paycheck (example)", category: "Income", amount: 2547, dir: "In"}
+  - {date: 2027-01-01, desc: "Rent (example)", category: "Housing", amount: 1650, dir: "Out", bill: "Rent (example)"}
+  - {date: 2027-01-02, desc: "Groceries (example)", category: "Groceries", amount: 180, dir: "Out"}
+  - {date: 2027-01-05, desc: "Internet (example)", category: "Phone & Internet", amount: 70, dir: "", bill: "Internet (example)"}
+  - {date: 2027-01-06, desc: "Gas (example)", category: "Transportation", amount: 45, dir: ""}
+  - {date: 2027-01-08, desc: "Spouse paycheck (example)", category: "Income", amount: 700, dir: "In"}
+  - {date: 2027-01-09, desc: "Card payment (example)", category: "Debt payment", amount: 150, dir: "Out", debt: "Store card (example)"}
+  - {date: 2027-01-10, desc: "Car payment (example)", category: "Transportation", amount: 350, dir: "Out", bill: "Car payment (example)"}
+  - {date: 2027-01-12, desc: "Groceries (example)", category: "Groceries", amount: 160, dir: "Out"}
+  - {date: 2027-01-13, desc: "Pizza night (example)", category: "Eating out", amount: 38, dir: ""}
+  - {date: 2027-01-15, desc: "Military paycheck (example)", category: "Income", amount: 2547, dir: "In"}
+  - {date: 2027-01-16, desc: "Kids activity (example)", category: "Kids & school", amount: 60, dir: "Out"}
+  - {date: 2027-01-18, desc: "Move to cushion (example)", category: "Savings", amount: 100, dir: "Out"}
+  - {date: 2027-01-19, desc: "Groceries (example)", category: "Groceries", amount: 140, dir: "Out"}
+  - {date: 2027-01-20, desc: "Car insurance (example)", category: "Insurance", amount: 120, dir: "Out", bill: "Car insurance (example)"}
+  - {date: 2027-01-22, desc: "Spouse paycheck (example)", category: "Income", amount: 700, dir: "In"}
+  - {date: 2027-01-23, desc: "Pharmacy (example)", category: "Health", amount: 25, dir: "Out"}
+  - {date: 2027-01-26, desc: "Gas (example)", category: "Transportation", amount: 50, dir: "Out"}
+
+debt:
+  method: Snowball
+  extra_monthly: 200
+  debts:
+    - {name: "Store card (example)", balance: 900, apr: 0.2499, minimum: 35}
+    - {name: "Credit card (example)", balance: 3200, apr: 0.1899, minimum: 95}
+    - {name: "Car loan (example)", balance: 11000, apr: 0.069, minimum: 350}
+
+# Row 2 is always the DFAS surprise buffer; its target comes from settings.buffer_goal.
+savings:
+  - {name: "First $500 cushion", target: 500, target_date: 2027-03-31, saved: 100}
+  - {name: "DFAS surprise buffer", target: null, target_date: 2027-06-30, saved: 0}
+  - {name: "Holiday/leave travel", target: 1200, target_date: 2027-11-30, saved: 0}
+
+pcs:
+  move: {from: "Fort Example", to: "Base Example", report_date: 2027-10-15}
+  expenses:
+    - {date: 2027-09-20, item: "Hotel on the road (example)", amount: 640, reimbursable: "Yes", receipt: "Yes"}
+    - {date: 2027-09-22, item: "Gas (example)", amount: 210, reimbursable: "Maybe", receipt: "No"}
+    - {date: 2027-09-25, item: "Meals on the road (example)", amount: 180, reimbursable: "Yes", receipt: "Yes"}
+  reimbursements:
+    - {type: "DLA", amount: 1500, filed: 2027-10-20, received: "No", received_amount: null}
+    - {type: "TLE", amount: 600, filed: 2027-10-20, received: "Yes", received_amount: 600}
+    - {type: "Per diem", amount: 400, filed: 2027-10-20, expected: 2027-11-15, received: "No", received_amount: null}
+  advance: {amount: 1800, months: 6, start: 2027-10-01}

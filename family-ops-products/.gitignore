@@ -1,0 +1,7 @@
+# Build outputs: rebuilt by the scripts, shipped from release/ zips (kickoff: dist/ is gitignored)
+**/dist/*
+!**/dist/.gitkeep
+release/
+__pycache__/
+.pytest_cache/
+_recalc/
