@@ -1,0 +1,83 @@
+/* Only scan src/ for class names, so editing tests or scripts never changes the shipped CSS. */
+@import "tailwindcss" source(none);
+@source "../";
+@import "../../../shared/design-tokens.css";
+
+/*
+ * Map the shared --db-* tokens into Tailwind utilities, e.g.
+ * bg-bg, bg-surface, text-ink, text-muted, bg-primary, text-on-primary,
+ * rounded-card, shadow-card, max-w-content.
+ * Edit colors in shared/design-tokens.css, not here.
+ */
+@theme inline {
+  --color-bg: var(--db-color-bg);
+  --color-surface: var(--db-color-surface);
+  --color-surface-muted: var(--db-color-surface-muted);
+  --color-line: var(--db-color-border);
+  --color-line-strong: var(--db-color-border-strong);
+  --color-ink: var(--db-color-text);
+  --color-muted: var(--db-color-text-muted);
+  --color-primary: var(--db-color-primary);
+  --color-primary-hover: var(--db-color-primary-hover);
+  --color-on-primary: var(--db-color-on-primary);
+  --color-primary-soft: var(--db-color-primary-soft);
+  --color-accent: var(--db-color-accent);
+  --color-success: var(--db-color-success);
+  --color-success-soft: var(--db-color-success-soft);
+  --color-warning-text: var(--db-color-warning-text);
+  --color-warning-soft: var(--db-color-warning-soft);
+  --color-danger: var(--db-color-danger);
+  --color-danger-soft: var(--db-color-danger-soft);
+  --color-focus: var(--db-color-focus);
+
+  --font-sans: var(--db-font-sans);
+  --font-mono: var(--db-font-mono);
+
+  --radius-card: var(--db-radius-lg);
+  --radius-control: var(--db-radius-md);
+
+  --shadow-card: var(--db-shadow-md);
+
+  --container-content: var(--db-content-max);
+  --container-reading: var(--db-reading-max);
+}
+
+@layer base {
+  html {
+    background: var(--db-color-bg);
+    color: var(--db-color-text);
+    font-family: var(--db-font-sans);
+    line-height: var(--db-leading-normal);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-wrap: anywhere;
+  }
+
+  h1, h2, h3 {
+    line-height: var(--db-leading-tight);
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--db-color-primary);
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--db-color-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--db-color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  img, svg {
+    max-width: 100%;
+    height: auto;
+  }
+}

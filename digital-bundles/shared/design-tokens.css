@@ -1,0 +1,101 @@
+/*
+ * Digital Bundles — shared design tokens
+ * One look for the website, the phone apps (PWAs) and the printable PDFs.
+ *
+ * Rules:
+ *  - Every text/background pair listed in site/tests/contrast.mjs must pass
+ *    WCAG AA (4.5:1 for body text, 3:1 for large text and UI outlines).
+ *    Change a color here -> run `npm run test:contrast` in site/.
+ *  - System fonts only. Nothing to download, nothing to license, works offline.
+ *  - Mobile first: sizes are tuned for a 390px-wide phone and scale up.
+ *  - Prefix --db- keeps these separate from Tailwind's own variables.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---------- Color: surfaces ---------- */
+  --db-color-bg: #faf8f5;            /* warm paper — page background */
+  --db-color-surface: #ffffff;       /* cards, panels */
+  --db-color-surface-muted: #f1eee8; /* quiet sections, table stripes */
+  --db-color-border: #ddd7cd;        /* decorative dividers only */
+  --db-color-border-strong: #857c6f; /* form fields, meaningful outlines (3:1) */
+
+  /* ---------- Color: text ---------- */
+  --db-color-text: #1f2a2e;          /* ink — body text */
+  --db-color-text-muted: #4e5a5e;    /* secondary text */
+
+  /* ---------- Color: brand ---------- */
+  --db-color-primary: #2f6b5e;       /* calm sage-teal: buttons, links */
+  --db-color-primary-hover: #245448;
+  --db-color-on-primary: #ffffff;    /* text on primary */
+  --db-color-primary-soft: #e3efeb;  /* tinted backgrounds */
+  --db-color-accent: #a34a24;        /* warm terracotta: small highlights */
+
+  /* ---------- Color: status (for later apps) ---------- */
+  --db-color-success: #2d6a3e;
+  --db-color-success-soft: #e4f1e7;
+  --db-color-warning-text: #6b4a00;
+  --db-color-warning-soft: #fff4db;
+  --db-color-danger: #a1262d;
+  --db-color-danger-soft: #fbe7e8;
+  --db-color-focus: #1d5fd1;         /* keyboard focus ring */
+
+  /* ---------- Type ---------- */
+  --db-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --db-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type scale (1.200 minor third, base 16px) */
+  --db-text-xs: 0.8125rem;  /* 13px — fine print */
+  --db-text-sm: 0.875rem;   /* 14px */
+  --db-text-base: 1rem;     /* 16px — never go below this for body copy */
+  --db-text-lg: 1.125rem;   /* 18px */
+  --db-text-xl: 1.25rem;    /* 20px */
+  --db-text-2xl: 1.5rem;    /* 24px */
+  --db-text-3xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);  /* page titles */
+  --db-text-4xl: clamp(2rem, 1.5rem + 2.4vw, 3rem);        /* home hero */
+
+  --db-leading-tight: 1.2;
+  --db-leading-normal: 1.55;
+  --db-weight-regular: 400;
+  --db-weight-medium: 500;
+  --db-weight-bold: 700;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --db-space-1: 0.25rem;  /* 4 */
+  --db-space-2: 0.5rem;   /* 8 */
+  --db-space-3: 0.75rem;  /* 12 */
+  --db-space-4: 1rem;     /* 16 */
+  --db-space-5: 1.25rem;  /* 20 */
+  --db-space-6: 1.5rem;   /* 24 */
+  --db-space-8: 2rem;     /* 32 */
+  --db-space-10: 2.5rem;  /* 40 */
+  --db-space-12: 3rem;    /* 48 */
+  --db-space-16: 4rem;    /* 64 */
+
+  /* ---------- Layout ---------- */
+  --db-content-max: 68rem;   /* page container */
+  --db-reading-max: 40rem;   /* long text column */
+  --db-tap-min: 44px;        /* minimum tap target */
+
+  /* ---------- Radius ---------- */
+  --db-radius-sm: 6px;
+  --db-radius-md: 10px;
+  --db-radius-lg: 16px;
+  --db-radius-pill: 999px;
+
+  /* ---------- Shadow ---------- */
+  --db-shadow-sm: 0 1px 2px rgb(31 42 46 / 0.06), 0 1px 1px rgb(31 42 46 / 0.04);
+  --db-shadow-md: 0 4px 12px rgb(31 42 46 / 0.08), 0 1px 3px rgb(31 42 46 / 0.06);
+
+  /* ---------- Motion ---------- */
+  --db-duration-fast: 120ms;
+  --db-duration-base: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --db-duration-fast: 0ms;
+    --db-duration-base: 0ms;
+  }
+}

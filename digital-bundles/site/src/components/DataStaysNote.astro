@@ -1,0 +1,17 @@
+---
+// Required on every page that saves buyer data (any PWA page).
+import { site } from "../data/site";
+---
+
+<p
+  class="flex items-start gap-2 rounded-control bg-primary-soft px-4 py-3 text-sm text-ink"
+  data-testid="data-stays-note"
+>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" class="mt-0.5 shrink-0 text-primary">
+    <path
+      fill="currentColor"
+      d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"
+    ></path>
+  </svg>
+  <span><strong>{site.dataNotice}</strong> Nothing you type here is sent anywhere. Clearing your browser data deletes it.</span>
+</p>

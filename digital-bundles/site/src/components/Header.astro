@@ -1,0 +1,18 @@
+---
+import { site } from "../data/site";
+---
+
+<header class="border-b border-line bg-surface">
+  <div class="mx-auto flex w-full max-w-content items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex min-h-11 items-center gap-2 font-bold text-ink no-underline hover:text-ink">
+      <img src="/icons/icon.svg" alt="" width="28" height="28" class="rounded-md" />
+      <span>{site.name}</span>
+    </a>
+    <span
+      class="rounded-full bg-warning-soft px-3 py-1 text-xs font-medium text-warning-text"
+      aria-label="Nothing on this site is for sale yet"
+    >
+      Preview
+    </span>
+  </div>
+</header>

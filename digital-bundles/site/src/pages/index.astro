@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import PlaceholderNotice from "../components/PlaceholderNotice.astro";
+import { products } from "../data/products";
+import { site } from "../data/site";
+---
+
+<BaseLayout title={site.name}>
+  <section class="flex max-w-reading flex-col gap-4 pb-8">
+    <h1 class="text-4xl font-bold">{site.tagline}</h1>
+    <p class="text-lg text-muted">
+      Five small products are in the works. Each one starts as a free sample. A product only gets
+      built in full if people ask for it.
+    </p>
+    <PlaceholderNotice />
+  </section>
+
+  <section aria-labelledby="products-heading">
+    <h2 id="products-heading" class="sr-only">Products</h2>
+    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="product-list">
+      {products.map((product) => <ProductCard product={product} />)}
+    </ul>
+  </section>
+</BaseLayout>

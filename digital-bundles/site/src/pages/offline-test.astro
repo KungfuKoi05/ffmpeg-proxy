@@ -1,0 +1,114 @@
+---
+// PWA test page. Proves three things on a real phone:
+//  1. the site installs to the home screen,
+//  2. it opens with no signal after the first visit,
+//  3. data typed here survives a reload and never leaves the device.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DataStaysNote from "../components/DataStaysNote.astro";
+import PlaceholderNotice from "../components/PlaceholderNotice.astro";
+---
+
+<BaseLayout title="Offline check">
+  <article class="mx-auto flex max-w-reading flex-col gap-6">
+    <div class="flex flex-col gap-3">
+      <h1 class="text-3xl font-bold">Offline check</h1>
+      <p class="text-muted">
+        A test page for the phone-app setup. Open it once with signal, then turn on airplane mode
+        and reload. It should still open, and your note should still be here.
+      </p>
+      <PlaceholderNotice />
+    </div>
+
+    <DataStaysNote />
+
+    <dl class="grid grid-cols-1 gap-3 rounded-card border border-line bg-surface p-5 sm:grid-cols-2">
+      <div>
+        <dt class="text-sm text-muted">Connection</dt>
+        <dd class="font-medium" data-testid="net-status">Checking…</dd>
+      </div>
+      <div>
+        <dt class="text-sm text-muted">Offline mode</dt>
+        <dd class="font-medium" data-testid="sw-status">Checking…</dd>
+      </div>
+    </dl>
+
+    <form class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5" data-testid="note-form">
+      <label for="note" class="font-medium">Test note</label>
+      <textarea
+        id="note"
+        name="note"
+        rows="3"
+        maxlength="500"
+        class="w-full rounded-control border border-line-strong bg-surface px-3 py-2 text-base"
+        placeholder="Type anything, then reload the page."
+        data-testid="note-input"></textarea>
+      <div class="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          class="min-h-11 rounded-control bg-primary px-5 font-medium text-on-primary hover:bg-primary-hover"
+          data-testid="note-save">Save on this device</button
+        >
+        <button
+          type="button"
+          class="min-h-11 rounded-control border border-line-strong px-5 font-medium text-ink hover:bg-surface-muted"
+          data-testid="note-clear">Clear</button
+        >
+        <span class="text-sm text-muted" role="status" aria-live="polite" data-testid="note-status"></span>
+      </div>
+    </form>
+  </article>
+</BaseLayout>
+
+<script>
+  import { createLocalStore, isStorageAvailable } from "../lib/local-store";
+
+  const store = createLocalStore<{ note: string; savedAt: string | null }>("offline-test-v1", {
+    note: "",
+    savedAt: null,
+  });
+
+  const form = document.querySelector<HTMLFormElement>("[data-testid='note-form']")!;
+  const input = document.querySelector<HTMLTextAreaElement>("[data-testid='note-input']")!;
+  const status = document.querySelector<HTMLElement>("[data-testid='note-status']")!;
+  const clearButton = document.querySelector<HTMLButtonElement>("[data-testid='note-clear']")!;
+  const netStatus = document.querySelector<HTMLElement>("[data-testid='net-status']")!;
+  const swStatus = document.querySelector<HTMLElement>("[data-testid='sw-status']")!;
+
+  function showNet() {
+    netStatus.textContent = navigator.onLine ? "Online" : "Offline (no signal)";
+  }
+  showNet();
+  window.addEventListener("online", showNet);
+  window.addEventListener("offline", showNet);
+
+  if (!("serviceWorker" in navigator)) {
+    swStatus.textContent = "Not supported in this browser";
+  } else if (import.meta.env.DEV) {
+    swStatus.textContent = "Off in dev mode (run a build to test)";
+  } else {
+    navigator.serviceWorker.ready.then(() => {
+      swStatus.textContent = "Ready — this site works without signal";
+    });
+  }
+
+  if (!isStorageAvailable()) {
+    status.textContent = "This browser is blocking storage, so notes can't be saved.";
+  }
+
+  const saved = store.read();
+  input.value = saved.note;
+  if (saved.savedAt) status.textContent = `Saved ${new Date(saved.savedAt).toLocaleString()}`;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const savedAt = new Date().toISOString();
+    const ok = store.write({ note: input.value, savedAt });
+    status.textContent = ok ? `Saved ${new Date(savedAt).toLocaleString()}` : "Could not save (storage full or blocked).";
+  });
+
+  clearButton.addEventListener("click", () => {
+    store.clear();
+    input.value = "";
+    status.textContent = "Cleared from this device.";
+  });
+</script>
