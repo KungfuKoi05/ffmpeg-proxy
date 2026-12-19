@@ -1,0 +1,21 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-surface-muted">
+  <div class="mx-auto flex w-full max-w-content flex-col gap-2 px-4 py-6 text-sm text-muted sm:px-6">
+    <p class="font-medium text-ink">{site.placeholderNotice}</p>
+    <p>
+      This is an early preview. Nothing here can be bought, and no form on this site sends your
+      information anywhere.
+    </p>
+    <p>
+      <a href="/">Home</a>
+      <span aria-hidden="true"> · </span>
+      <a href="/offline-test/">Offline check</a>
+      <span aria-hidden="true"> · </span>
+      <span>© {year} {site.name}</span>
+    </p>
+  </div>
+</footer>

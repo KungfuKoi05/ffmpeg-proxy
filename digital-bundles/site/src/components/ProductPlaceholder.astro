@@ -1,0 +1,33 @@
+---
+// Placeholder page body shared by all five products until each product's
+// Prompt 1 replaces its page with the real waitlist page.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PlaceholderNotice from "./PlaceholderNotice.astro";
+import { getProduct, type Product } from "../data/products";
+
+interface Props {
+  slug: Product["slug"];
+}
+
+const product = getProduct(Astro.props.slug);
+---
+
+<BaseLayout title={product.name} description={`${product.audience} Placeholder — not for sale.`}>
+  <article class="mx-auto flex max-w-reading flex-col gap-6" data-testid="product-page">
+    <a href="/" class="inline-flex min-h-11 items-center text-sm">← All products</a>
+    <div class="flex flex-col gap-3">
+      <p class="text-sm font-medium uppercase tracking-wide text-muted">Launch {product.launchOrder} · Coming soon</p>
+      <h1 class="text-3xl font-bold">{product.name}</h1>
+      <p class="text-lg text-muted">{product.audience}</p>
+    </div>
+    <PlaceholderNotice />
+    <section class="flex flex-col gap-3 rounded-card border border-line bg-surface p-5">
+      <h2 class="text-xl font-bold">What happens next</h2>
+      <p>
+        This page is a placeholder. A free sample and a waitlist will appear here first. The full
+        product only gets built if enough people ask for it.
+      </p>
+      <p class="text-muted">No prices, no checkout and no sign-up form exist yet.</p>
+    </section>
+  </article>
+</BaseLayout>

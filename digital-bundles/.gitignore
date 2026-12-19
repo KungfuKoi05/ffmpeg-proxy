@@ -1,0 +1,9 @@
+node_modules/
+site/dist/
+site/.astro/
+site/test-results/
+qa-output/
+shared/build-preview/
+__pycache__/
+*.pyc
+.DS_Store

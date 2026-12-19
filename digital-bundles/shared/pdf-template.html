@@ -1,0 +1,281 @@
+<!doctype html>
+<!--
+  Shared print template for every product PDF (US Letter + A4, one source).
+
+  Render:   python3 shared/build_pdf.py                       (this demo, both sizes)
+            python3 shared/build_pdf.py --body my-body.html --title "..." --footer "..." --out products/x/build/name
+  The script swaps three marked slots in the body (look for "slot:cover", "slot:toc" and
+  "slot:content" comments) and sets the paper size:
+    cover    - cover page
+    toc      - contents list (build_pdf.py regenerates it from the h1/h2 in the body)
+    content  - the document body
+  Paper size: the default is Letter. build_pdf.py adds an A4 page rule for the A4 copy.
+  Margins: 0.75in (19.05mm) on all four sides on both sizes. Header and footer sit inside
+  those margins, so body text never runs into them.
+  Renderer: WeasyPrint (supports page counters, running headers and dotted contents leaders).
+  Recent Chrome print preview shows margins and "Page N of M" too, but no contents page numbers.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Product Title — Placeholder</title>
+    <link rel="stylesheet" href="design-tokens.css" />
+    <style>
+      /* ---------- Page setup ---------- */
+      @page {
+        size: letter;
+        margin: 0.75in;
+
+        @top-left {
+          content: string(doc-title);
+          font-size: 8.5pt;
+          color: var(--db-color-text-muted);
+          vertical-align: bottom;
+          padding-bottom: 10pt;
+        }
+        @top-right {
+          content: string(chapter);
+          font-size: 8.5pt;
+          color: var(--db-color-text-muted);
+          vertical-align: bottom;
+          padding-bottom: 10pt;
+        }
+        @bottom-left {
+          content: string(doc-footer);
+          font-size: 8.5pt;
+          color: var(--db-color-text-muted);
+          vertical-align: top;
+          padding-top: 10pt;
+        }
+        @bottom-right {
+          content: "Page " counter(page) " of " counter(pages);
+          font-size: 8.5pt;
+          color: var(--db-color-text-muted);
+          vertical-align: top;
+          padding-top: 10pt;
+        }
+      }
+
+      /* The cover shows no header, footer or page number. */
+      @page cover {
+        @top-left { content: none; }
+        @top-right { content: none; }
+        @bottom-left { content: none; }
+        @bottom-right { content: none; }
+      }
+
+      /* ---------- Base type (print sizes in pt) ---------- */
+      html {
+        font-family: var(--db-font-sans);
+        font-size: 10.5pt;
+        line-height: 1.5;
+        color: var(--db-color-text);
+      }
+      body { margin: 0; }
+      h1, h2, h3 { line-height: 1.2; color: var(--db-color-text); break-after: avoid; }
+      h1 {
+        font-size: 20pt;
+        margin: 0 0 12pt;
+        break-before: page;
+        string-set: chapter content();
+        padding-bottom: 6pt;
+        border-bottom: 2pt solid var(--db-color-primary);
+      }
+      h2 { font-size: 14pt; margin: 18pt 0 6pt; color: var(--db-color-primary); }
+      h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+      p { margin: 0 0 8pt; orphans: 3; widows: 3; }
+      ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+      li { margin-bottom: 3pt; }
+      a { color: var(--db-color-primary); text-decoration: none; }
+      .muted { color: var(--db-color-text-muted); }
+      .small { font-size: 8.5pt; }
+
+      /* Running strings read from these elements. */
+      .doc-title { string-set: doc-title content(); }
+      .doc-footer { string-set: doc-footer content(); }
+
+      /* ---------- Cover ---------- */
+      .cover {
+        page: cover;
+        display: flex;
+        flex-direction: column;
+        height: 9.4in; /* fits inside the Letter text area (11in - 1.5in) and the A4 one */
+      }
+      .cover-band {
+        background: var(--db-color-primary);
+        color: var(--db-color-on-primary);
+        border-radius: var(--db-radius-lg);
+        padding: 36pt 30pt;
+      }
+      .cover-kicker { font-size: 10pt; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10pt; opacity: 0.9; }
+      .cover-title { font-size: 30pt; line-height: 1.1; margin: 0 0 10pt; color: var(--db-color-on-primary); border: 0; padding: 0; break-before: auto; string-set: none; }
+      .cover-subtitle { font-size: 13pt; margin: 0; }
+      .cover-meta { margin-top: auto; }
+      .cover-notice {
+        display: inline-block;
+        background: var(--db-color-warning-soft);
+        color: var(--db-color-warning-text);
+        border-radius: var(--db-radius-md);
+        padding: 6pt 10pt;
+        font-weight: 700;
+        margin-bottom: 8pt;
+      }
+
+      /* ---------- Contents ---------- */
+      .toc { break-before: page; }
+      .toc h2 { font-size: 20pt; color: var(--db-color-text); margin-top: 0; border-bottom: 2pt solid var(--db-color-primary); padding-bottom: 6pt; }
+      .toc ol { list-style: none; padding: 0; margin: 0; }
+      .toc li { margin: 0; padding: 5pt 0; border-bottom: 0.5pt solid var(--db-color-border); }
+      .toc li.toc-sub { padding-left: 14pt; font-size: 9.5pt; }
+      .toc a { color: var(--db-color-text); }
+      .toc a::after { content: leader(".") target-counter(attr(href), page); color: var(--db-color-text-muted); }
+
+      /* ---------- Reusable blocks for product content ---------- */
+      .callout {
+        background: var(--db-color-primary-soft);
+        border-left: 4pt solid var(--db-color-primary);
+        border-radius: var(--db-radius-sm);
+        padding: 8pt 12pt;
+        margin: 10pt 0;
+        break-inside: avoid;
+      }
+      .callout-title { font-weight: 700; margin-bottom: 3pt; }
+      .callout.note { background: var(--db-color-warning-soft); border-left-color: var(--db-color-warning-text); }
+
+      ul.checklist { list-style: none; padding-left: 0; }
+      ul.checklist li { position: relative; padding-left: 20pt; margin-bottom: 6pt; break-inside: avoid; }
+      ul.checklist li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1.5pt;
+        width: 10pt;
+        height: 10pt;
+        border: 1pt solid var(--db-color-border-strong);
+        border-radius: 2pt;
+      }
+
+      table { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; font-size: 9.5pt; break-inside: auto; }
+      thead { display: table-header-group; } /* repeat header row on each page */
+      tr { break-inside: avoid; }
+      th, td { border: 0.5pt solid var(--db-color-border); padding: 5pt 7pt; text-align: left; vertical-align: top; }
+      th { background: var(--db-color-surface-muted); font-weight: 700; }
+      td.write-in { height: 18pt; }
+
+      .two-col { columns: 2; column-gap: 18pt; }
+      .page-break { break-before: page; }
+      .keep-together { break-inside: avoid; }
+      img { max-width: 100%; }
+    </style>
+  </head>
+  <body>
+    <!-- slot:cover -->
+    <section class="cover">
+      <div class="cover-band">
+        <p class="cover-kicker">Template preview</p>
+        <h1 class="cover-title"><span class="doc-title">Product Title</span></h1>
+        <p class="cover-subtitle">Subtitle goes here. One line on who this is for.</p>
+      </div>
+      <div class="cover-meta">
+        <p class="cover-notice">Placeholder — not for sale.</p>
+        <p class="muted">Version 0.1 · Preview build</p>
+        <p class="doc-footer small muted">Placeholder — not for sale.</p>
+      </div>
+    </section>
+    <!-- /slot:cover -->
+
+    <!-- slot:toc -->
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#how-to-use">How to use this template</a></li>
+        <li class="toc-sub"><a href="#blocks">Blocks you can reuse</a></li>
+        <li><a href="#sample-day">Sample section: a 15-minute checklist</a></li>
+        <li class="toc-sub"><a href="#tracker">A write-in tracker table</a></li>
+        <li><a href="#long-text">Long text and page breaks</a></li>
+      </ol>
+    </nav>
+    <!-- /slot:toc -->
+
+    <!-- slot:content -->
+    <main>
+      <h1 id="how-to-use">How to use this template</h1>
+      <p>
+        This page is a placeholder that shows how product PDFs will look. Every product in the
+        bundle reuses this one stylesheet, so all the printables share the same fonts, colors and
+        margins. Placeholder — not for sale.
+      </p>
+      <p>
+        Each top-level heading starts a new page and becomes the running header at the top right.
+        The footer shows a short note on the left and the page number on the right.
+      </p>
+
+      <h2 id="blocks">Blocks you can reuse</h2>
+      <div class="callout">
+        <div class="callout-title">Callout</div>
+        Use this box for a tip or a short rule the reader should not miss.
+      </div>
+      <div class="callout note">
+        <div class="callout-title">Safety or disclaimer note</div>
+        Use this box for disclaimers and safety notes. Placeholder text.
+      </div>
+      <ul class="checklist">
+        <li>A checklist item with a printed box to tick.</li>
+        <li>Another item. Boxes stay aligned when a line wraps onto a second line like this one does.</li>
+        <li>A third item.</li>
+      </ul>
+
+      <h1 id="sample-day">Sample section: a 15-minute checklist</h1>
+      <p class="muted">Placeholder content that shows a typical product section layout.</p>
+      <div class="two-col">
+        <h3>You need</h3>
+        <ul>
+          <li>A timer</li>
+          <li>Three boxes or bags</li>
+          <li>Your phone for a photo</li>
+        </ul>
+        <h3>Done looks like</h3>
+        <ul class="checklist">
+          <li>Step one finished</li>
+          <li>Step two finished</li>
+          <li>Step three finished</li>
+        </ul>
+      </div>
+
+      <h2 id="tracker">A write-in tracker table</h2>
+      <table>
+        <thead>
+          <tr><th>Day</th><th>Task</th><th>Minutes</th><th>Done</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+          <tr><td>2</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+          <tr><td>3</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+          <tr><td>4</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+          <tr><td>5</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+          <tr><td>6</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+          <tr><td>7</td><td>Placeholder task</td><td class="write-in"></td><td class="write-in"></td></tr>
+        </tbody>
+      </table>
+
+      <h1 id="long-text">Long text and page breaks</h1>
+      <p>
+        Long sections flow across pages on their own. Headings never sit alone at the bottom of a
+        page, and paragraphs keep at least three lines together. Placeholder — not for sale.
+      </p>
+      <p>
+        This paragraph is filler so the preview spans enough pages to check page numbers and
+        margins. It repeats a plain sentence on purpose. The quick brown fox jumps over the lazy
+        dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy
+        dog. The quick brown fox jumps over the lazy dog.
+      </p>
+      <p>
+        This paragraph is filler so the preview spans enough pages to check page numbers and
+        margins. It repeats a plain sentence on purpose. The quick brown fox jumps over the lazy
+        dog. The quick brown fox jumps over the lazy dog. The quick brown fox jumps over the lazy
+        dog. The quick brown fox jumps over the lazy dog.
+      </p>
+    </main>
+    <!-- /slot:content -->
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import type { Product } from "../data/products";
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<li class="flex">
+  <a
+    href={`/${product.slug}/`}
+    class="group flex w-full flex-col gap-3 rounded-card border border-line bg-surface p-5 text-ink no-underline shadow-card transition-colors duration-200 hover:border-primary hover:text-ink"
+    data-testid="product-card"
+  >
+    <div class="flex items-center justify-between gap-3">
+      <span class="text-xs font-medium uppercase tracking-wide text-muted">Launch {product.launchOrder}</span>
+      <span class="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-muted">Coming soon</span>
+    </div>
+    <h2 class="text-xl font-bold group-hover:text-primary">{product.name}</h2>
+    <p class="text-muted">{product.audience}</p>
+    <span class="mt-auto text-sm font-medium text-primary">
+      See what's planned <span aria-hidden="true">→</span>
+    </span>
+  </a>
+</li>

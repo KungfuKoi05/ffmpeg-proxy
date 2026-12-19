@@ -1,0 +1,4 @@
+# PDF rendering and PDF QA (Python 3.10+)
+# macOS: WeasyPrint also needs Pango -> brew install pango
+weasyprint>=62
+pdfplumber>=0.11
