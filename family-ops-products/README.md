@@ -9,7 +9,7 @@ one-page site. Nothing here uploads, publishes, emails or charges anything.
 ## Build
 
 ```bash
-pip install openpyxl pyyaml pytest reportlab pypdfium2 pillow   # LibreOffice is also needed (tests + previews)
+pip install -r requirements.txt   # LibreOffice is also needed (tests + previews)
 python products/military-budget-2027/build_workbook.py     # EXAMPLE + BLANK .xlsx  -> products/military-budget-2027/dist/
 python products/military-budget-2027/build_access_pdf.py   # Google-Sheets-Access.pdf -> same dist/
 python products/payday-calendar-2027/build_calendar.py      # free one-page calendar  -> products/payday-calendar-2027/dist/
@@ -21,6 +21,11 @@ python scripts/render_previews.py                           # listing images    
 ```bash
 python -m pytest tests -q
 ```
+
+GitHub runs the same build and tests by itself on every pull request that touches `family-ops-products/`
+(`.github/workflows/family-ops-tests.yml`, a free GitHub Actions run that uploads nothing). It sets
+`REQUIRE_LIBREOFFICE=1`, so a missing LibreOffice fails the run. Without that, those tests skip and the run
+still looks green.
 
 The tests open each workbook in **LibreOffice (headless)**, recalculate every formula, and check:
 

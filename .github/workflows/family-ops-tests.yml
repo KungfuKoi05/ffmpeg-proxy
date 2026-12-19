@@ -1,0 +1,57 @@
+# Builds the Military Family Budget 2027 files and runs all their tests.
+# Runs only when something under family-ops-products/ (or this file) changes.
+# It uploads, publishes and sends nothing: it only builds and checks.
+name: Family Ops products - tests
+
+on:
+  pull_request:
+    paths:
+      - "family-ops-products/**"
+      - ".github/workflows/family-ops-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "family-ops-products/**"
+      - ".github/workflows/family-ops-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: family-ops-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # Pinned to 24.04: its LibreOffice (24.2) is the version the tests were written against.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: family-ops-products
+    env:
+      REQUIRE_LIBREOFFICE: "1"   # fail, don't skip, if LibreOffice is missing
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: family-ops-products/requirements.txt
+
+      - name: Install LibreOffice (recalculates the spreadsheet formulas)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libreoffice-calc
+          soffice --version
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      # Builds both workbooks and both PDFs, runs every test, checks versions and file sizes,
+      # and lists the unfinished items. --draft: Koi's own unfinished items don't fail the run.
+      # --no-previews: the listing images are committed; re-rendering them needs local fonts.
+      - name: Build and test
+        run: python scripts/release.py --draft --no-previews

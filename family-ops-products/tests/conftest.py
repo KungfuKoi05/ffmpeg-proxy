@@ -1,4 +1,5 @@
 """Shared fixtures: build both workbooks, recalculate them in LibreOffice, reload values."""
+import os
 import shutil
 import subprocess
 import sys
@@ -21,6 +22,8 @@ def recalc(xlsx: Path, out_dir: Path) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     soffice = shutil.which("soffice") or shutil.which("libreoffice")
     if not soffice:
+        if os.environ.get("REQUIRE_LIBREOFFICE"):  # set in CI so a missing install fails loudly
+            pytest.fail("LibreOffice not installed, but REQUIRE_LIBREOFFICE is set")
         pytest.skip("LibreOffice not installed; cannot recalculate formulas")
     subprocess.run([soffice, "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML",
                     "--outdir", str(out_dir), str(xlsx)], check=True, capture_output=True, timeout=240)

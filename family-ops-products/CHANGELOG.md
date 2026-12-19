@@ -5,6 +5,8 @@ All notable changes to the Military Family Budget & Paycheck Planner. Format: Ke
 ## [1.0.0] - unreleased
 
 ### Added
+- Automatic test run on GitHub (free GitHub Actions) for every pull request that changes these files.
+  Pinned package versions in `requirements.txt`.
 - Workbook generated from code: Start Here, Settings, Bills, Savings, Debt, Simple Mode, Paycheck Plan,
   Dashboard, Transactions, LES Check, Payday Calendar, PCS, Deployment.
 - 2027 paydays on the 1st and 15th, moved earlier for weekends and federal holidays. Holiday list checked
