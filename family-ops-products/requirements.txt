@@ -1,0 +1,9 @@
+# Free, open-source packages used to build and test the products.
+# Pinned to the versions the 56 tests were last run with.
+# LibreOffice (free) is also needed: the tests use it to recalculate formulas.
+openpyxl==3.1.5
+PyYAML==6.0.3
+pytest==9.1.1
+reportlab==5.0.1
+pypdfium2==5.14.0
+pillow==13.0.0

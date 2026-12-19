@@ -1,0 +1,76 @@
+/* Mobile first. Colors match the workbook: navy #1F3A5F, setup blue #2E75B6, green #2E8B57. */
+:root {
+  --navy: #1f3a5f;
+  --blue: #2e75b6;
+  --green: #2e8b57;
+  --ink: #1d232a;
+  --muted: #4f5b67;
+  --line: #d5dde6;
+  --tint: #eef4fb;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--navy); color: #fff; padding: .5rem 1rem;
+}
+.skip:focus { left: 0; z-index: 10; }
+
+.hero { background: var(--tint); padding: 1.75rem 0 1.75rem; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 .5rem; color: var(--blue); font-weight: 700; letter-spacing: .02em; }
+h1 { margin: 0 0 1rem; font-size: 1.6rem; line-height: 1.2; color: var(--navy); }
+h2 { margin: 2.5rem 0 .75rem; font-size: 1.4rem; color: var(--navy); }
+
+.benefits { margin: 0 0 1.5rem; padding-left: 1.1rem; }
+.benefits li { margin-bottom: .45rem; }
+
+.cta { display: flex; flex-direction: column; gap: .75rem; margin: 1.25rem 0 1rem; }
+.button {
+  display: block; text-align: center; text-decoration: none; font-weight: 700;
+  padding: .95rem 1.25rem; border-radius: .6rem; min-height: 48px;
+  background: var(--navy); color: #fff; border: 2px solid var(--navy);
+}
+.button:hover { background: #162b47; }
+.button.secondary { background: #fff; color: var(--navy); }
+.button.secondary:hover { background: var(--tint); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+.price { margin: 0; font-weight: 600; }
+.muted { color: var(--muted); }
+
+figure { margin: 1.5rem 0; }
+figure img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: .5rem;
+}
+figcaption { margin-top: .5rem; color: var(--muted); font-size: .95rem; }
+
+details { border-top: 1px solid var(--line); padding: .85rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+details p { margin: .5rem 0 0; }
+
+footer { margin: 3rem auto 2.5rem; font-size: .95rem; }
+footer p { margin: 0 0 .75rem; }
+
+@media (min-width: 40rem) {
+  h1 { font-size: 2.4rem; }
+  .cta { flex-direction: row; }
+  .button { display: inline-block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}

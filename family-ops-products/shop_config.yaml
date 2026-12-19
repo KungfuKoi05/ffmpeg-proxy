@@ -1,0 +1,8 @@
+# Koi fills these in. The build puts them into the workbook, the access PDF, the free calendar and the site.
+# Empty values are allowed while drafting; `python scripts/release.py` (strict mode) lists what's still empty.
+shop_name: ""                 # how you sign support replies, e.g. "Koi at Family Ops"
+support_email: ""             # e.g. help@yourshop.com  (shown in the workbook and access PDF)
+video_url: ""                 # setup video (YouTube unlisted or Loom)
+sheets_copy_link_example: ""  # Google Sheets link ending in /copy, EXAMPLE file
+sheets_copy_link_blank: ""    # Google Sheets link ending in /copy, BLANK file
+payhip_planner_url: ""        # replaces [PAYHIP_LINK] in the free payday calendar
