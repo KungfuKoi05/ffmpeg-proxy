@@ -39,30 +39,40 @@ main:focus{outline:none}
 
 /* Type */
 h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase}
-h2{font-size:clamp(1.7rem,8vw,5.5rem);line-height:1.08;letter-spacing:.05em}
-h3{font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.3;letter-spacing:.08em}
+h2{font-size:min(15.5vw,17.5rem);line-height:1;letter-spacing:.03em;margin-left:-.04em}
+h2.long{font-size:min(10.6vw,12rem)}
+h2.long .ledge{display:block}
+/* A ledge hides what is below it, so words can rise out of the stone. */
+.ledge{display:inline-block;overflow:hidden;overflow:clip;vertical-align:bottom;padding:.06em .06em .04em;margin-inline:-.06em}
+.ledge>span{display:inline-block}
+h3{font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.3;letter-spacing:.08em}
 .mono{font:400 .8125rem/1.6 var(--mono);letter-spacing:.08em}
 .label{color:var(--label)}
 .muted{color:var(--sage-text)}
 
 /* Greek key strip */
-.key{width:100%;height:24px}
+.key{position:relative;z-index:1;width:100%;height:40px;background:var(--carbon);overflow:hidden}
 
 /* Buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.75rem 2rem;
   border:1px solid var(--brass);background:none;color:var(--bone);
   font:500 1rem/1.3 var(--body);text-align:center;text-decoration:none;
+  position:relative;z-index:0;overflow:hidden;
 }
+a.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--bone);transform:scaleX(0);transform-origin:left}
+a.btn:hover::before{transform:none}
 .btn.solid{background:var(--brass);color:var(--carbon)}
-a.btn:hover{background:var(--bone);border-color:var(--bone);color:var(--carbon)}
+a.btn:hover{border-color:var(--bone);color:var(--carbon)}
 .btn[disabled]{border-color:var(--sage);color:var(--sage-text);cursor:not-allowed}
 .link{display:inline-flex;align-items:center;min-height:3.25rem;text-decoration:underline 1px var(--brass);text-underline-offset:.45em}
 .link:hover{text-decoration-color:var(--bone)}
 
 /* Hero */
-.stone{background:var(--carbon) var(--marble) center/cover no-repeat}
-.hero{min-height:calc(100vh - 24px);min-height:calc(100svh - 24px);display:grid;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding-block:clamp(3rem,8vh,6rem) clamp(1.75rem,4vh,2.75rem)}
+.stone{position:relative;overflow:hidden;overflow:clip}
+.stone::before{content:"";position:absolute;inset:0;background:var(--marble) center/cover no-repeat}
+.stone>.hero{position:relative}
+.hero{min-height:calc(100vh - 40px);min-height:calc(100svh - 40px);display:grid;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding-block:clamp(3rem,8vh,6rem) clamp(1.75rem,4vh,2.75rem)}
 .hero>div{align-self:center}
 .seal{color:var(--brass);margin-inline:auto}
 .seal svg{width:100%;height:auto}
@@ -75,14 +85,17 @@ h1{font-size:clamp(2.1rem,11vw,10.75rem);line-height:1;letter-spacing:.1em;margi
 .hero>.mono{margin-top:3rem;text-wrap:balance}
 
 /* Sections */
-section{padding-block:var(--space)}
+section{position:relative;z-index:1;background:var(--carbon);padding-block:var(--space);overflow:hidden;overflow:clip}
 .band{background:var(--green);--label:var(--brass-on-green)}
 .head{margin-bottom:clamp(3rem,7vw,6rem)}
-.head .label{margin-bottom:1.1rem}
+.head .label{display:flex;align-items:center;gap:1.5rem;margin-bottom:clamp(1.25rem,2.5vw,2.25rem)}
+.head .label::after{content:"";flex:1;height:1px;background:var(--brass);transform-origin:left}
 
 /* I: three plain columns */
 .columns{display:grid;gap:3.25rem}
-.columns h3{margin-bottom:1.25rem}
+.columns>li{position:relative;padding-left:1.75rem}
+.columns>li::before{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:var(--brass);transform-origin:top}
+.columns h3{margin-bottom:1.5rem}
 .columns li li+li{margin-top:.75rem}
 
 /* II: an index, not cards */
@@ -93,10 +106,10 @@ section{padding-block:var(--space)}
 .index .btn{justify-self:start}
 
 /* III: one slab, two leaves */
-.slab{display:grid;background:var(--carbon);box-shadow:0 3.5rem 5rem -2.5rem #000}
-.leaf{display:flex;flex-direction:column;padding:clamp(2.25rem,5.5vw,5rem) clamp(1.5rem,5vw,4.5rem);--label:var(--brass)}
+.slab{display:grid}
+.leaf{background:var(--carbon);box-shadow:0 3.5rem 5rem -2.5rem #000;display:flex;flex-direction:column;padding:clamp(2.25rem,5.5vw,5rem) clamp(1.5rem,5vw,4.5rem);--label:var(--brass)}
 .leaf+.leaf{border-top:1px solid var(--brass)}
-.price{font:400 clamp(2.5rem,5vw,3.75rem)/1 var(--mono);letter-spacing:-.03em;color:var(--brass);margin-top:1.25rem}
+.price{font:400 clamp(4rem,10vw,8.5rem)/1 var(--mono);letter-spacing:-.06em;color:var(--brass);margin-top:1.25rem}
 .quote{font-size:1.25rem;line-height:1.55;margin-top:2rem;text-wrap:pretty}
 .leaf .label{margin-top:2.5rem;margin-bottom:.9rem}
 li{text-wrap:pretty}
@@ -108,49 +121,121 @@ li{text-wrap:pretty}
 .refund{margin-top:3.5rem;text-align:center;text-wrap:balance}
 
 /* IV: a road with four stops */
-.steps{display:grid}
-.steps li{display:grid;grid-template-columns:4rem 1fr;align-items:baseline;padding-block:1.35rem}
-.steps span{font:400 1.75rem/1 var(--display);color:var(--brass)}
+.steps{display:grid;position:relative}
+.steps::before{content:"";position:absolute;left:0;top:0;width:1px;height:100%;background:var(--brass);transform-origin:top left}
+.steps li{display:grid;grid-template-columns:5.5rem 1fr;align-items:center;padding:1.35rem 0 1.35rem 1.75rem}
+.steps span{font:400 clamp(3rem,8vw,7.5rem)/1 var(--display);color:var(--brass)}
 .steps p{font-size:1.125rem;line-height:1.55}
 .note{margin-top:clamp(2.25rem,5vw,4rem)}
 
 /* V: the inscription */
-.creed{text-align:center}
-.creed .big{font:400 clamp(1.2rem,3.3vw,2.6rem)/1.4 var(--display);text-transform:uppercase;letter-spacing:.05em;text-wrap:balance}
-.creed .big+.big{margin-top:clamp(1.5rem,2.8vw,2.25rem)}
+.creed{position:relative;text-align:center}
+.creed .label::before{content:"";flex:1;height:1px;background:var(--brass);transform-origin:right}
+.rings{position:absolute;inset:0;display:grid;place-items:center}
+.rings i{grid-area:1/1;width:min(62vw,54rem);aspect-ratio:1;border:1px solid var(--brass);border-radius:50%;opacity:.45;transform:translateX(-29%)}
+.rings i+i{transform:translateX(29%)}
+.creed .big{font:400 clamp(1.45rem,4.2vw,3.75rem)/1.25 var(--display);text-transform:uppercase;letter-spacing:.05em;text-wrap:balance}
+.creed .big+.big{margin-top:clamp(2rem,4vw,3.5rem)}
 .creed .math{max-width:35rem;margin:clamp(2.5rem,5vw,4rem) auto;font-size:1.125rem;text-wrap:balance}
 .close{margin-top:clamp(4rem,8vw,7rem);display:flex;align-items:center;justify-content:center;gap:1.25rem;font:400 clamp(1rem,2vw,1.375rem)/1.4 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--brass-on-green)}
 .close svg{flex:none;width:1.75rem;height:auto;color:var(--brass)}
 .close svg:last-child{transform:scaleX(-1)}
 
 /* Footer */
-footer{text-align:center;padding-block:clamp(4.5rem,9vw,7.5rem) 2.5rem}
+footer{position:relative;text-align:center;padding-block:clamp(4.5rem,9vw,7.5rem) 2.5rem}
 footer .seal{width:4rem;margin-bottom:1.75rem}
 .name{font:400 1.5rem/1.2 var(--display);letter-spacing:.2em;margin-right:-.2em}
 footer .tagline{font-size:.8125rem;margin-top:.9rem}
 footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5rem}
 
 @media (min-width:48rem){
-  .columns{grid-template-columns:repeat(3,1fr);gap:clamp(2rem,5vw,5.5rem)}
-  .steps{grid-template-columns:repeat(4,1fr);border-top:1px solid var(--brass)}
-  .steps li{display:block;padding:2.25rem 2rem 0 0}
+  .columns{grid-template-columns:repeat(3,1fr);gap:clamp(2rem,4vw,4.5rem)}
+  /* Each column starts one step lower: work, in order. */
+  .columns>li:nth-child(2){margin-top:clamp(3rem,7vw,7rem)}
+  .columns>li:nth-child(3){margin-top:clamp(6rem,14vw,14rem)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .steps::before{width:100%;height:1px}
+  .steps li{display:block;padding:2.75rem 2rem 0 0}
   .steps p{margin-top:1.25rem}
 }
 @media (min-width:60rem){
+  .rings i{border-width:2px;opacity:.6}
   .slab{grid-template-columns:1fr 1fr}
   .leaf+.leaf{border-top:0;border-left:1px solid var(--brass)}
   .index>li{grid-template-columns:5fr 5fr auto;gap:clamp(2rem,4vw,4.5rem);align-items:start}
   .index .btn{min-width:14rem}
 }
 
-/* One moment of motion: the two rings of the seal are drawn once on load. */
+/* Motion. Everything below is optional: without it the page is complete and still.
+   Only transform, opacity and clip-path move, so scrolling stays smooth. */
 @media (prefers-reduced-motion:no-preference){
-  .hero .draw{stroke-dasharray:1.02 2;animation:draw 1.4s cubic-bezier(.6,0,.2,1) both}
-  .hero .lock{animation:show .2s 1.3s both}
-  a.btn{transition:background-color .2s,border-color .2s,color .2s}
+  /* Opening: rings are drawn, veins spread from the seal, the name rises. */
+  .hero .draw{stroke-dasharray:1.02 2;animation:draw 1.2s cubic-bezier(.6,0,.2,1) both}
+  .hero .lock{animation:show .2s 1.1s both}
+  .stone::before{animation:spread 2.4s .2s cubic-bezier(.3,0,.2,1) both}
+  .hero .ledge>span{animation:rise 1.1s .15s cubic-bezier(.16,1,.3,1) both}
+  .hero .ledge+.ledge>span{animation-delay:.3s}
+  .hero .tagline,.hero .line,.hero .actions,.hero>.mono{animation:show .8s .55s both}
+  a.btn::before{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  a.btn{transition:border-color .2s,color .2s}
+
+  @supports (animation-timeline:view()){
+    /* Hero sinks slowly while the next slab slides over it. */
+    .stone{view-timeline:--stone}
+    .hero{animation:sink linear both;animation-timeline:--stone;animation-range:exit 0% exit 100%}
+    .key rect{animation:slide linear both;animation-timeline:view()}
+
+    /* Section names rise; their rule is drawn. */
+    .head{view-timeline:--head}
+    .head .ledge>span{animation:rise cubic-bezier(.2,.7,.3,1) both;animation-timeline:--head;animation-range:entry 25% cover 38%}
+    .head .ledge+.ledge>span{animation-range:entry 45% cover 46%}
+    .head .label::before,.head .label::after{animation:across linear both;animation-timeline:--head;animation-range:entry 10% cover 45%}
+
+    /* I: column lines grow down. */
+    .columns>li{view-timeline:--col}
+    .columns>li::before{animation:down linear both;animation-timeline:--col;animation-range:entry 20% cover 45%}
+
+    /* IV: the road is drawn, and each stop lights as it is reached. */
+    .steps{view-timeline:--road}
+    .steps::before{animation:down linear both;animation-timeline:--road;animation-range:entry 30% cover 50%}
+    .steps li{animation:light linear both;animation-timeline:view();animation-range:entry 40% cover 32%}
+
+    /* V: the rings meet and interlock; each vow lights as you read it. */
+    .veritas{view-timeline:--truth}
+    .rings i{animation:from-left cubic-bezier(.2,.6,.3,1) both;animation-timeline:--truth;animation-range:entry 0% cover 55%}
+    .rings i+i{animation-name:from-right}
+    .creed .big,.creed .math{animation:light linear both;animation-timeline:view();animation-range:entry 60% cover 38%}
+
+    /* III: the kits open like a hinged tablet (wide screens), or rise (small ones). */
+    .leaf{animation:lift cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @media (min-width:48rem){
+      .steps::before{animation-name:across}
+      .steps li:nth-child(1){animation-range:entry 30% cover 22%}
+      .steps li:nth-child(2){animation-range:cover 18% cover 31%}
+      .steps li:nth-child(3){animation-range:cover 27% cover 40%}
+      .steps li:nth-child(4){animation-range:cover 36% cover 49%}
+    }
+    @media (min-width:60rem){
+      .slab{view-timeline:--slab;perspective:2200px;perspective-origin:50% 25%}
+      .leaf{animation-name:open-left;animation-timeline:--slab;animation-range:entry 5% entry 80%;transform-origin:right}
+      .leaf+.leaf{animation-name:open-right;transform-origin:left}
+    }
+  }
 }
 @keyframes draw{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
 @keyframes show{from{opacity:0}}
+@keyframes light{from{opacity:.2}}
+@keyframes spread{from{clip-path:circle(0 at 50% 25%)}to{clip-path:circle(120% at 50% 25%)}}
+@keyframes rise{from{transform:translateY(108%)}}
+@keyframes lift{from{transform:translateY(5rem)}}
+@keyframes sink{to{transform:translateY(38%);opacity:.15}}
+@keyframes slide{to{transform:translateX(-20%)}}
+@keyframes across{from{transform:scaleX(0)}}
+@keyframes down{from{transform:scaleY(0)}}
+@keyframes from-left{from{transform:translateX(-120%)}}
+@keyframes from-right{from{transform:translateX(120%)}}
+@keyframes open-left{from{transform:rotateY(72deg)}}
+@keyframes open-right{from{transform:rotateY(-72deg)}}
 </style>
 <!-- Cinzel, Inter and IBM Plex Mono (SIL Open Font License), embedded so the page makes no outside requests. -->
 <style>
@@ -165,8 +250,8 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <pattern id="meander" width="22" height="24" patternUnits="userSpaceOnUse">
-      <path d="M0 20.5H22M19.5 20.5V3.5H3.5V15.5H14.5V9.5H8.5" fill="none" stroke="#B28A57"/>
+    <pattern id="meander" width="36" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 34H36M32 34V6H6V26H24V16H14" fill="none" stroke="#B28A57" stroke-width="2"/>
     </pattern>
     <symbol id="laurel" viewBox="0 0 40 72">
       <path d="M36 70C14 60 6 36 18 4" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -196,7 +281,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
           <path d="M56.55 68.58A19 19 0 0 1 44 59.4"/>
         </g>
       </svg></div>
-      <h1>Opus Ordo</h1>
+      <h1><span class="ledge"><span>Opus</span></span> <span class="ledge"><span>Ordo</span></span></h1>
       <p class="tagline">Build better. Operate smarter.</p>
       <p class="line">Business systems for contractors and creators. Work, in order.</p>
       <div class="actions">
@@ -208,13 +293,13 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
   </header>
   </div>
 
-  <svg class="key" aria-hidden="true"><rect width="100%" height="24" fill="url(#meander)"/></svg>
+  <svg class="key" aria-hidden="true"><rect width="200%" height="40" fill="url(#meander)"/></svg>
 
   <section class="band" aria-labelledby="k1 s1">
     <div class="wrap">
       <div class="head">
         <p class="mono label" id="k1">I. THE SYSTEM</p>
-        <h2 id="s1" lang="la">Systema</h2>
+        <h2 id="s1" lang="la"><span class="ledge"><span>Systema</span></span></h2>
       </div>
       <ul class="columns">
         <li><h3>Capture</h3>
@@ -231,7 +316,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
     <div class="wrap">
       <div class="head">
         <p class="mono label" id="k2">II. FREE TOOLS</p>
-        <h2 id="s2" lang="la">Instrumenta Libera</h2>
+        <h2 id="s2" class="long" lang="la"><span class="ledge"><span>Instrumenta</span></span> <span class="ledge"><span>Libera</span></span></h2>
       </div>
       <ul class="index">
         <li>
@@ -252,7 +337,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
     <div class="wrap">
       <div class="head">
         <p class="mono label" id="k3">III. THE KITS</p>
-        <h2 id="s3" lang="la">Opera</h2>
+        <h2 id="s3" lang="la"><span class="ledge"><span>Opera</span></span></h2>
       </div>
       <div class="slab">
         <article class="leaf">
@@ -303,7 +388,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
     <div class="wrap">
       <div class="head">
         <p class="mono label" id="k4">IV. HOW IT WORKS</p>
-        <h2 id="s4" lang="la">Via</h2>
+        <h2 id="s4" lang="la"><span class="ledge"><span>Via</span></span></h2>
       </div>
       <ol class="steps" role="list">
         <li><span>I</span><p>Comment SYSTEM on Instagram</p></li>
@@ -315,11 +400,12 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
     </div>
   </section>
 
-  <section class="band" aria-labelledby="k5 s5">
+  <section class="band veritas" aria-labelledby="k5 s5">
+    <div class="rings" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap creed">
       <div class="head">
         <p class="mono label" id="k5">V. THE STANDARD</p>
-        <h2 id="s5" lang="la">Veritas</h2>
+        <h2 id="s5" lang="la"><span class="ledge"><span>Veritas</span></span></h2>
       </div>
       <p class="big">No borrowed screenshots.</p>
       <p class="big">No income claims we cannot prove.</p>
@@ -331,7 +417,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
   </section>
 </main>
 
-<svg class="key" aria-hidden="true"><rect width="100%" height="24" fill="url(#meander)"/></svg>
+<svg class="key" aria-hidden="true"><rect width="200%" height="40" fill="url(#meander)"/></svg>
 
 <footer class="wrap">
   <div class="seal"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
