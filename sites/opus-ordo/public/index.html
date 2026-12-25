@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OPUS ORDO — Build Better. Operate Smarter.</title>
-<meta name="description" content="Business systems for contractors and creators. Work, in order.">
+<meta name="description" content="Build your first digital product, in order.">
 <meta name="theme-color" content="#151816">
 <meta property="og:type" content="website">
 <meta property="og:title" content="OPUS ORDO — Build Better. Operate Smarter.">
-<meta property="og:description" content="Business systems for contractors and creators. Work, in order.">
+<meta property="og:description" content="Build your first digital product, in order.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23B28A57'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23151816' stroke-width='4'/%3E%3Ccircle cx='38' cy='50' r='19' stroke-width='7'/%3E%3Ccircle cx='62' cy='50' r='19' stroke-width='7'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -105,10 +105,10 @@ section{position:relative;z-index:1;background:var(--carbon);padding-block:var(-
 .index p+.muted{margin-top:.75rem}
 .index .btn{justify-self:start}
 
-/* III: one slab, two leaves */
+/* III: one slab, one kit */
 .slab{display:grid}
 .leaf{background:var(--carbon);box-shadow:0 3.5rem 5rem -2.5rem #000;display:flex;flex-direction:column;padding:clamp(2.25rem,5.5vw,5rem) clamp(1.5rem,5vw,4.5rem);--label:var(--brass)}
-.leaf+.leaf{border-top:1px solid var(--brass)}
+.pitch{display:flex;flex-direction:column}
 .price{font:400 clamp(4rem,10vw,8.5rem)/1 var(--mono);letter-spacing:-.06em;color:var(--brass);margin-top:1.25rem}
 .quote{font-size:1.25rem;line-height:1.55;margin-top:2rem;text-wrap:pretty}
 .leaf .label{margin-top:2.5rem;margin-bottom:.9rem}
@@ -160,8 +160,9 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
 }
 @media (min-width:60rem){
   .rings i{border-width:2px;opacity:.6}
-  .slab{grid-template-columns:1fr 1fr}
-  .leaf+.leaf{border-top:0;border-left:1px solid var(--brass)}
+  .leaf{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+  .contents{border-left:1px solid var(--brass);padding-left:5rem}
+  .contents .label:first-child{margin-top:0}
   .index>li{grid-template-columns:5fr 5fr auto;gap:clamp(2rem,4vw,4.5rem);align-items:start}
   .index .btn{min-width:14rem}
 }
@@ -206,7 +207,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
     .rings i+i{animation-name:from-right}
     .creed .big,.creed .math{animation:light linear both;animation-timeline:view();animation-range:entry 60% cover 38%}
 
-    /* III: the kits open like a hinged tablet (wide screens), or rise (small ones). */
+    /* III: the kit rises into place. */
     .leaf{animation:lift cubic-bezier(.2,.7,.3,1) both;animation-timeline:view();animation-range:entry 0% entry 45%}
     @media (min-width:48rem){
       .steps::before{animation-name:across}
@@ -214,11 +215,6 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
       .steps li:nth-child(2){animation-range:cover 18% cover 31%}
       .steps li:nth-child(3){animation-range:cover 27% cover 40%}
       .steps li:nth-child(4){animation-range:cover 36% cover 49%}
-    }
-    @media (min-width:60rem){
-      .slab{view-timeline:--slab;perspective:2200px;perspective-origin:50% 25%}
-      .leaf{animation-name:open-left;animation-timeline:--slab;animation-range:entry 5% entry 80%;transform-origin:right}
-      .leaf+.leaf{animation-name:open-right;transform-origin:left}
     }
   }
 }
@@ -234,8 +230,6 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
 @keyframes down{from{transform:scaleY(0)}}
 @keyframes from-left{from{transform:translateX(-120%)}}
 @keyframes from-right{from{transform:translateX(120%)}}
-@keyframes open-left{from{transform:rotateY(72deg)}}
-@keyframes open-right{from{transform:rotateY(-72deg)}}
 </style>
 <!-- Cinzel, Inter and IBM Plex Mono (SIL Open Font License), embedded so the page makes no outside requests. -->
 <style>
@@ -283,7 +277,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
       </svg></div>
       <h1><span class="ledge"><span>Opus</span></span> <span class="ledge"><span>Ordo</span></span></h1>
       <p class="tagline">Build better. Operate smarter.</p>
-      <p class="line">Business systems for contractors and creators. Work, in order.</p>
+      <p class="line">Build your first digital product, in order.</p>
       <div class="actions">
         <a class="btn solid" href="https://beacons.ai/opusordo">Get the Free Guide</a>
         <a class="link" href="https://instagram.com/opusordo">@opusordo on Instagram</a>
@@ -302,12 +296,12 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
         <h2 id="s1" lang="la"><span class="ledge"><span>Systema</span></span></h2>
       </div>
       <ul class="columns">
-        <li><h3>Capture</h3>
-          <ul><li>Every lead logged same day.</li><li>Replied within 24 hours.</li><li>Followed up on day 3.</li></ul></li>
-        <li><h3>Convert</h3>
-          <ul><li>Quotes priced from true margin — 30% markup is only 23.1% margin.</li><li>Deposits before dates are held.</li></ul></li>
-        <li><h3>Measure</h3>
-          <ul><li>Job costing on every job.</li><li>Five numbers, thirty minutes, once a week.</li></ul></li>
+        <li><h3>Check</h3>
+          <ul><li>Pick one problem, in your buyer’s own words.</li><li>Find three products people already pay for.</li></ul></li>
+        <li><h3>Build</h3>
+          <ul><li>Make the smallest thing that helps.</li><li>Test it on your phone, like a stranger would.</li></ul></li>
+        <li><h3>Deliver</h3>
+          <ul><li>Say who it’s for, and who it isn’t for.</li><li>Buy it yourself before anyone else does.</li></ul></li>
       </ul>
     </div>
   </section>
@@ -325,9 +319,9 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
           <a class="btn" href="https://beacons.ai/opusordo">Get the Free Guide</a>
         </li>
         <li>
-          <div><h3>Lead Follow-Up Tracker</h3><p class="muted">Free spreadsheet</p></div>
-          <p>The 24-hour reply rule and 3-day quote follow-up, built in. Overdue rows turn red.</p>
-          <a class="btn" href="https://beacons.ai/opusordo">Get the Free Tracker</a>
+          <div><h3>First Product Worksheet</h3><p class="muted">Free 4-page worksheet</p></div>
+          <p>Check your idea before you build it. Six short steps, with an example for each one.</p>
+          <a class="btn" href="https://beacons.ai/opusordo">Get the Free Worksheet</a>
         </li>
       </ul>
     </div>
@@ -336,14 +330,21 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
   <section class="band" aria-labelledby="k3 s3">
     <div class="wrap">
       <div class="head">
-        <p class="mono label" id="k3">III. THE KITS</p>
+        <p class="mono label" id="k3">III. THE KIT</p>
         <h2 id="s3" lang="la"><span class="ledge"><span>Opera</span></span></h2>
       </div>
       <div class="slab">
         <article class="leaf">
+          <div class="pitch">
           <h3>The System Kit</h3>
           <p class="price">$27</p>
           <p class="quote">The free guide taught the what and why. The kit is the equipment.</p>
+          <p class="mono label">FOR</p>
+          <p class="muted for">Beginners building a first template, tracker, guide, or swipe file with Claude + Canva + Beacons, faceless.</p>
+          <!-- CHECKOUT: THE SYSTEM KIT -->
+          <a class="btn" href="https://shop.beacons.ai/opusordo/11170aa6-337c-403e-a442-e0290e315c82">Get The System Kit</a>
+          </div>
+          <div class="contents">
           <p class="mono label">INSIDE</p>
           <ul class="inside">
             <li>23-page builder workbook (9 sections)</li>
@@ -353,31 +354,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
             <li>30-day content calendar</li>
             <li>Launch + Beacons setup checklists</li>
           </ul>
-          <p class="mono label">FOR</p>
-          <p class="muted for">Beginners building a first template, tracker, guide, or swipe file with Claude + Canva + Beacons, faceless.</p>
-          <!-- CHECKOUT 1 of 2: THE SYSTEM KIT -->
-          <a class="btn" href="https://shop.beacons.ai/opusordo/11170aa6-337c-403e-a442-e0290e315c82">Get The System Kit</a>
-        </article>
-        <article class="leaf">
-          <h3>Command Center</h3>
-          <p class="price">$29</p>
-          <p class="quote">Your leads live in texts. Your quotes live in your head. Your margins are a guess.</p>
-          <p class="mono label">INSIDE</p>
-          <ul class="inside">
-            <li>Spreadsheet with
-              <ul>
-                <li>LEADS (follow-up rules, overdue alerts)</li>
-                <li>QUOTES (margin-based pricing + markup-vs-margin calculator)</li>
-                <li>JOB COSTING (estimated vs actual, under-15% flagged)</li>
-                <li>WEEKLY NUMBERS dashboard</li>
-              </ul></li>
-            <li>7 documents (intake, quote, deposit policy, change order, invoice, end-of-job checklist, review script)</li>
-            <li>Follow-up scripts Day 0/1/3/7</li>
-          </ul>
-          <p class="mono label">FOR</p>
-          <p class="muted for">Contractors and home-service owners who lose jobs to silence.</p>
-          <!-- CHECKOUT 2 of 2: COMMAND CENTER -->
-          <a class="btn" href="https://shop.beacons.ai/opusordo/391add62-e8a1-42a7-8eb5-b446a416dacf">Get Command Center</a>
+          </div>
         </article>
       </div>
       <p class="refund muted">14-day refund if it isn't useful. No income guarantees — distrust anyone who offers one.</p>
@@ -410,7 +387,7 @@ footer ul{display:flex;justify-content:center;gap:2.5rem;margin-block:2rem 3.5re
       <p class="big">No borrowed screenshots.</p>
       <p class="big">No income claims we cannot prove.</p>
       <p class="big">No reselling someone else's course.</p>
-      <p class="math">Honest fee math: a $19 product keeps about $16.44 after platform fees; 61 sales is the first $1,000 kept.</p>
+      <p class="math">Honest fee math: a $27 product keeps about $23.49 after platform fees; 43 sales is the first $1,000 kept.</p>
       <p class="big">Months of consistent posting beat one viral guess.</p>
       <p class="close"><svg viewBox="0 0 40 72" aria-hidden="true"><use href="#laurel"/></svg><span>Work, in order.</span><svg viewBox="0 0 40 72" aria-hidden="true"><use href="#laurel"/></svg></p>
     </div>
